@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le",
+    "Degree2RademacherChaos.complete_graph_sharp_all_n",
+    "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2",
+    "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3",
+    "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
+    "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4"
+  ]
+}

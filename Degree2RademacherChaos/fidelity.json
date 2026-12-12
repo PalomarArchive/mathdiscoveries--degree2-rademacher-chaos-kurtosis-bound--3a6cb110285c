@@ -1,0 +1,199 @@
+{
+  "schema_version": 2,
+  "target": "Degree2RademacherChaos",
+  "spec_module": "Challenge",
+  "sources_sha256": "32edd843421a68eef16e0df2cf021d7fa297c496db48301e9ea8dd665983a537",
+  "verdict": "PASS",
+  "scope": {
+    "claims_total": 6,
+    "claims_exact_in_lean": 6,
+    "claims_external_compute_scale": 0,
+    "audited_public_declarations": 61,
+    "lean_files": 11,
+    "sanity_public_theorems": 17,
+    "summary": "All six ledger claims match the supplied kernel statements. Verify.lean queries six specification definitions, six compared theorems and 49 supporting results. Seven additional Internal helper definitions have no standalone axiom rows. Sanity has twelve definition tests and five hypothesis witnesses."
+  },
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "informal_statement": "For every integer `n ≥ 2` and every hollow symmetric real matrix `W : Fin n → Fin n → ℝ`, `((n : ℝ) * ((n : ℝ) - 1)) * moment4 W ≤ (15 * (n : ℝ)^2 - 63 * (n : ℝ) + 68) * (moment2 W)^2`.",
+      "lean_theorem": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le",
+      "lean_statement_sha256": "b197aa6a1aea3b294716b22ca21a6d8bebed3b2dcc5c3d33e29f7748e0b71de2",
+      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_le_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C02",
+      "informal_statement": "For every integer `n ≥ 2`, `completeW n` satisfies `IsHollowSym (completeW n)` and exact equality `((n : ℝ) * ((n : ℝ) - 1)) * moment4 (completeW n) = (15 * (n : ℝ)^2 - 63 * (n : ℝ) + 68) * (moment2 (completeW n))^2`.",
+      "lean_theorem": "Degree2RademacherChaos.complete_graph_sharp_all_n",
+      "lean_statement_sha256": "770de040ae81f9906529f18b9c74de90e6c3dda27d7bf08c56f51a165c985fa6",
+      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.complete_graph_sharp_all_n_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C03",
+      "informal_statement": "For every hollow symmetric `W : Fin 2 → Fin 2 → ℝ`, `((2 : ℝ) * ((2 : ℝ) - 1)) * moment4 W ≤ (15 * (2 : ℝ)^2 - 63 * (2 : ℝ) + 68) * (moment2 W)^2`.",
+      "lean_theorem": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2",
+      "lean_statement_sha256": "e65dad1eea0d46b196551d4c382c0a86a652ff64d94c0fffbd3afaf4584b1bc0",
+      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n2_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C04",
+      "informal_statement": "For every hollow symmetric `W : Fin 3 → Fin 3 → ℝ`, `((3 : ℝ) * ((3 : ℝ) - 1)) * moment4 W ≤ (15 * (3 : ℝ)^2 - 63 * (3 : ℝ) + 68) * (moment2 W)^2`.",
+      "lean_theorem": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3",
+      "lean_statement_sha256": "d653f839e9ecc19994d15687e563f7665fc4526b512c795029aacc570b6b161d",
+      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.degree2_rademacher_chaos_kurtosis_n3_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C05",
+      "informal_statement": "For every integer `n ≥ 3`, `(15 * (n : ℝ)^2 - 63 * (n : ℝ) + 68) / ((n : ℝ) * ((n : ℝ) - 1)) < (15 * (n : ℝ)^2 - 39 * (n : ℝ) + 36) / ((n : ℝ) * ((n : ℝ) - 1))`.",
+      "lean_theorem": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
+      "lean_statement_sha256": "9cceb98cbe8d84886c6a7dd73017268ff2d5afded139577bc4fe4053a416dcdb",
+      "nonvacuous_witness": "Degree2RademacherChaos.Sanity.gaussian_chaos_exceeds_all_n_ge_3_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C06",
+      "informal_statement": "Closed (zero-binder) proposition: there exists a hollow symmetric `W : Fin 4 → Fin 4 → ℝ` with upper-triangle square sum `A = 2` satisfying `6 * ∑_j (∑_i W_{ij}²)^2 - 4 * ∑_{i < j} W_{ij}^4 < ((24 * 4 - 32) / (4 * 3)) * A^2`.",
+      "lean_theorem": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
+      "lean_statement_sha256": "3f0f6f323274fecee7137a3e18a978cbc635545c0c2a39479ad13b84e78034d3",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "Degree2RademacherChaos.complete_graph_sharp_all_n",
+      "justification": "Challenge.lean lines 58–59 use the real cast x in x(x−1) and 15x²−63x+68. At n = 3 the intermediate difference is −54, giving 14 in the equality for completeW."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
+      "justification": "Challenge.lean line 92 divides the real numerator 96−32 = 64 by 4·3 = 12 > 0. The factor is 16/3 and multiplying by the square of A = 2 gives 64/3."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
+      "justification": "Challenge.lean lines 90–92 sum powers of real entries, so 6 times the degree-square sum minus 4 times the upper fourth-power sum is real. The explicit real 4 also makes 24·4−32 real. Fin 4 only indexes the sums."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le",
+      "justification": "Challenge.lean lines 51–52 cast n to ℝ before x−1 and 15x²−63x. The bound 2 ≤ n is natural. The coefficient uses signed differences, giving −66+68 = 2 at n = 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2",
+      "justification": "Challenge.lean lines 65–66 type 2 as ℝ. Both 2−1 = 1 and 60−126 = −66 use real subtraction. Adding 68 gives 2, matching the left multiplier."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3",
+      "justification": "Challenge.lean lines 72–73 type 3 as ℝ. The factors are 3(3−1) = 6 and (135−189)+68 = 14. Truncating the negative intermediate would incorrectly give 68."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
+      "justification": "Both divisions on Challenge.lean lines 80–81 use HDiv at ℝ. For n ≥ 3 the common denominator x(x−1) ≥ 6 is positive, preserving strict order when cleared."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
+      "justification": "Challenge.lean lines 80–81 cast n to ℝ before both x−1 factors and both numerator differences. Signed arithmetic gives right numerator minus left numerator 24x−32, at least 40 for x ≥ 3."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "Degree2RademacherChaos.moment2",
+      "justification": "Challenge.lean line 36 uses real division by 2^n > 0 for every natural n, including 2^0 = 1. The reciprocal weights the entire sum of squares over exactly 2^n Boolean functions."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "Degree2RademacherChaos.moment4",
+      "justification": "Challenge.lean line 40 uses real division by 2^n, positive even for the empty index set at n = 0. The factor averages fourth powers once over the full cube."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "Degree2RademacherChaos.sign",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger §1, line 5 (sign)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The Boolean condition selects real +1 for true and −1 for false. The packet spells out equality to true."
+    },
+    {
+      "decl": "Degree2RademacherChaos.IsHollowSym",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger §1, line 6 (IsHollowSym)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The predicate on all real Fin n matrices conjoins entrywise symmetry and vanishing of every diagonal entry. Zero and signed weights are allowed."
+    },
+    {
+      "decl": "Degree2RademacherChaos.chaos2",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger §1, line 7 (chaos2)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The guard i < j counts each upper entry once. Both signs use the same Boolean function. The definition accepts every real matrix."
+    },
+    {
+      "decl": "Degree2RademacherChaos.moment2",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger §1, line 8 (moment2)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The square is inside the sum over all functions Fin n → Bool. The real normalization is 1/2^n. The packet equation moment2.eq_1 repeats this value."
+    },
+    {
+      "decl": "Degree2RademacherChaos.moment4",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger §1, line 9 (moment4)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The same full cube and real normalization average fourth powers. Squaring the second moment is a separate operation in the theorems."
+    },
+    {
+      "decl": "Degree2RademacherChaos.completeW",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger §1, line 10 (completeW)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "The two Fin n indices are compared for equality. Diagonal entries are zero and every other entry is one for all natural n."
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+Degree2RademacherChaos.sign : Bool → ℝ
+'Degree2RademacherChaos.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.IsHollowSym : {n : ℕ} → (Fin n → Fin n → ℝ) → Prop
+'Degree2RademacherChaos.IsHollowSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.chaos2 : {n : ℕ} → (Fin n → Fin n → ℝ) → (Fin n → Bool) → ℝ
+'Degree2RademacherChaos.chaos2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.moment2 : {n : ℕ} → (Fin n → Fin n → ℝ) → ℝ
+'Degree2RademacherChaos.moment2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.moment4 : {n : ℕ} → (Fin n → Fin n → ℝ) → ℝ
+'Degree2RademacherChaos.moment4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.completeW : (n : ℕ) → Fin n → Fin n → ℝ
+'Degree2RademacherChaos.completeW' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le : ∀ (n : ℕ),
+  2 ≤ n →
+    ∀ (W : Fin n → Fin n → ℝ),
+      Degree2RademacherChaos.IsHollowSym W →
+        ↑n * (↑n - 1) * Degree2RademacherChaos.moment4 W ≤
+          (15 * ↑n ^ 2 - 63 * ↑n + 68) * Degree2RademacherChaos.moment2 W ^ 2
+'Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.complete_graph_sharp_all_n : ∀ (n : ℕ),
+  2 ≤ n →
+    Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.completeW n) ∧
+      ↑n * (↑n - 1) * Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW n) =
+        (15 * ↑n ^ 2 - 63 * ↑n + 68) * Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW n) ^ 2
+'Degree2RademacherChaos.complete_graph_sharp_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2 : ∀ (W : Fin 2 → Fin 2 → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    2 * (2 - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * 2 ^ 2 - 63 * 2 + 68) * Degree2RademacherChaos.moment2 W ^ 2
+'Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3 : ∀ (W : Fin 3 → Fin 3 → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    3 * (3 - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * 3 ^ 2 - 63 * 3 + 68) * Degree2RademacherChaos.moment2 W ^ 2
+'Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3 : ∀ (n : ℕ),
+  3 ≤ n → (15 * ↑n ^ 2 - 63 * ↑n + 68) / (↑n * (↑n - 1)) < (15 * ↑n ^ 2 - 39 * ↑n + 36) / (↑n * (↑n - 1))
+'Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.decoupled_degree_penalty_fails_n4 : ∃ W,
+  Degree2RademacherChaos.IsHollowSym W ∧
+    (∑ i, ∑ j, if i < j then W i j ^ 2 else 0) = 2 ∧
+      (6 * ∑ j, (∑ i, W i j ^ 2) ^ 2 - 4 * ∑ i, ∑ j, if i < j then W i j ^ 4 else 0) <
+        (24 * 4 - 32) / (4 * 3) * (∑ i, ∑ j, if i < j then W i j ^ 2 else 0) ^ 2
+'Degree2RademacherChaos.decoupled_degree_penalty_fails_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.chaos2_cons : ∀ {n : ℕ} (W : Fin (n + 1) → Fin (n + 1) → ℝ) (b : Bool)
+  (ε : Fin n → Bool),
+  Degree2RademacherChaos.chaos2 W (Fin.cons b ε) =
+    Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.peelW W) ε +
+      Degree2RademacherChaos.sign b *
+        Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Internal.peelV W) ε
+'Degree2RademacherChaos.Internal.chaos2_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.chaos2_dropW_flip : ∀ {n : ℕ} (W : Fin n → Fin n → ℝ) (a : Fin n) (ε : Fin n → Bool),
+  Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.dropW a W)
+      (Degree2RademacherChaos.Internal.flipAt a ε) =
+    Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.dropW a W) ε
+'Degree2RademacherChaos.Internal.chaos2_dropW_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.chaos2_sign_pair_avg : ∀ (n : ℕ) (V : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym V →
+    ∀ (c b : Fin n),
+      1 / 2 ^ n *
+          ∑ ε,
+            Degree2RademacherChaos.chaos2 V ε *
+              (Degree2RademacherChaos.sign (ε c) * Degree2RademacherChaos.sign (ε b)) =
+        if c = b then 0 else V c b
+'Degree2RademacherChaos.Internal.chaos2_sign_pair_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.chaos2_split_vertex : ∀ {n : ℕ} (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    ∀ (a : Fin n) (ε : Fin n → Bool),
+      Degree2RademacherChaos.chaos2 W ε =
+        Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.dropW a W) ε +
+          Degree2RademacherChaos.sign (ε a) * Degree2RademacherChaos.Internal.linForm (W a) ε
+'Degree2RademacherChaos.Internal.chaos2_split_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.chaos2_sq_expand : ∀ {n : ℕ} (W : Fin n → Fin n → ℝ) (ε : Fin n → Bool),
+  Degree2RademacherChaos.chaos2 W ε ^ 2 =
+    ∑ i,
+      ∑ j,
+        ∑ k,
+          ∑ l,
+            if i < j ∧ k < l then
+              W i j * W k l *
+                (Degree2RademacherChaos.sign (ε i) * Degree2RademacherChaos.sign (ε j) *
+                    Degree2RademacherChaos.sign (ε k) *
+                  Degree2RademacherChaos.sign (ε l))
+            else 0
+'Degree2RademacherChaos.Internal.chaos2_sq_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.chaos2_sq_sign_offdiag : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    ∀ (a b : Fin n),
+      a ≠ b →
+        1 / 2 ^ n *
+            ∑ ε,
+              Degree2RademacherChaos.chaos2 W ε ^ 2 *
+                (Degree2RademacherChaos.sign (ε a) * Degree2RademacherChaos.sign (ε b)) =
+          2 * ∑ c, W a c * W c b
+'Degree2RademacherChaos.Internal.chaos2_sq_sign_offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.chaos2_sq_sign_pair : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    ∀ (a b : Fin n),
+      1 / 2 ^ n *
+          ∑ ε,
+            Degree2RademacherChaos.chaos2 W ε ^ 2 *
+              (Degree2RademacherChaos.sign (ε a) * Degree2RademacherChaos.sign (ε b)) =
+        if a = b then 1 / 2 * ∑ i, ∑ j, W i j ^ 2 else 2 * ∑ c, W a c * W c b
+'Degree2RademacherChaos.Internal.chaos2_sq_sign_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.chaos2_term_mul : ∀ {n : ℕ} (W : Fin n → Fin n → ℝ) (ε : Fin n → Bool)
+  (i j k l : Fin n),
+  ((if i < j then W i j * Degree2RademacherChaos.sign (ε i) * Degree2RademacherChaos.sign (ε j) else 0) *
+      if k < l then W k l * Degree2RademacherChaos.sign (ε k) * Degree2RademacherChaos.sign (ε l) else 0) =
+    if i < j ∧ k < l then
+      W i j * W k l *
+        (Degree2RademacherChaos.sign (ε i) * Degree2RademacherChaos.sign (ε j) * Degree2RademacherChaos.sign (ε k) *
+          Degree2RademacherChaos.sign (ε l))
+    else 0
+'Degree2RademacherChaos.Internal.chaos2_term_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.cube_avg_one : ∀ (n : ℕ), 1 / 2 ^ n * ∑ _ε, 1 = 1
+'Degree2RademacherChaos.Internal.cube_avg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.cube_norm_succ : ∀ (n : ℕ), 1 / 2 ^ (n + 1) = 1 / 2 * (1 / 2 ^ n)
+'Degree2RademacherChaos.Internal.cube_norm_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.cube_sum_cons : ∀ {n : ℕ} (g : (Fin (n + 1) → Bool) → ℝ),
+  ∑ ε, g ε = ∑ ε, g (Fin.cons true ε) + ∑ ε, g (Fin.cons false ε)
+'Degree2RademacherChaos.Internal.cube_sum_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.cube_sum_succ : ∀ {n : ℕ} (g : (Fin (n + 1) → Bool) → ℝ),
+  ∑ ε, g ε = ∑ ε, g (Fin.cons true ε) + ∑ ε, g (Fin.cons false ε)
+'Degree2RademacherChaos.Internal.cube_sum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.dropW_hollowSym : ∀ {n : ℕ} {W : Fin n → Fin n → ℝ},
+  Degree2RademacherChaos.IsHollowSym W →
+    ∀ (a : Fin n), Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.Internal.dropW a W)
+'Degree2RademacherChaos.Internal.dropW_hollowSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.flipAt_flipAt : ∀ {n : ℕ} (p : Fin n) (ε : Fin n → Bool),
+  Degree2RademacherChaos.Internal.flipAt p (Degree2RademacherChaos.Internal.flipAt p ε) = ε
+'Degree2RademacherChaos.Internal.flipAt_flipAt' depends on axioms: [propext, Quot.sound]
+Degree2RademacherChaos.Internal.hollow_four_index_sos_bound : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    (∑ i, ∑ k, if i = k then 0 else (∑ j, W i j * W j k) ^ 2) + 3 * ∑ i, (∑ j, W i j ^ 2) ^ 2 ≤
+      (∑ i, ∑ j, W i j ^ 2) ^ 2 + ∑ i, ∑ j, W i j ^ 4
+'Degree2RademacherChaos.Internal.hollow_four_index_sos_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.hollow_moment2_eq : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W → Degree2RademacherChaos.moment2 W = 1 / 2 * ∑ i, ∑ j, W i j ^ 2
+'Degree2RademacherChaos.Internal.hollow_moment2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.hollow_moment4_eq : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    Degree2RademacherChaos.moment4 W =
+      3 / 4 * (∑ i, ∑ j, W i j ^ 2) ^ 2 + 2 * ∑ i, ∑ j, W i j ^ 4 +
+        3 * ((∑ i, ∑ k, if i = k then 0 else (∑ j, W i j * W j k) ^ 2) - ∑ i, (∑ j, W i j ^ 2) ^ 2)
+'Degree2RademacherChaos.Internal.hollow_moment4_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.hollow_offdiag_cauchy_schwarz : ∀ (n : ℕ),
+  2 ≤ n →
+    ∀ (W : Fin n → Fin n → ℝ),
+      Degree2RademacherChaos.IsHollowSym W →
+        (∑ i, ∑ k, if i = k then 0 else (∑ j, W i j * W j k) ^ 2) ≤
+          (↑n - 2) * (∑ i, (∑ j, W i j ^ 2) ^ 2 - ∑ i, ∑ j, W i j ^ 4)
+'Degree2RademacherChaos.Internal.hollow_offdiag_cauchy_schwarz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Degree2RademacherChaos.Internal.hollow_pair_cauchy_schwarz : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    ∀ (i k : Fin n), i ≠ k → (∑ j, W i j * W j k) ^ 2 ≤ (∑ j, W i j ^ 2 - W i k ^ 2) * (∑ j, W k j ^ 2 - W i k ^ 2)
+'Degree2RademacherChaos.Internal.hollow_pair_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.hollow_quartic_cauchy_schwarz : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W → (∑ i, ∑ j, W i j ^ 2) ^ 2 ≤ ↑n * (↑n - 1) * ∑ i, ∑ j, W i j ^ 4
+'Degree2RademacherChaos.Internal.hollow_quartic_cauchy_schwarz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Degree2RademacherChaos.Internal.hollow_sum_sq_eq_two_upper : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W → ∑ i, ∑ j, W i j ^ 2 = 2 * ∑ i, ∑ j, if i < j then W i j ^ 2 else 0
+'Degree2RademacherChaos.Internal.hollow_sum_sq_eq_two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.hollow_sum_sq_mul_col : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W → ∑ i, ∑ k, W i k ^ 2 * ∑ j, W k j ^ 2 = ∑ i, (∑ j, W i j ^ 2) ^ 2
+'Degree2RademacherChaos.Internal.hollow_sum_sq_mul_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.hollow_sum_sq_mul_row : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  ∑ i, ∑ k, W i k ^ 2 * ∑ j, W i j ^ 2 = ∑ i, (∑ j, W i j ^ 2) ^ 2
+'Degree2RademacherChaos.Internal.hollow_sum_sq_mul_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.linForm_cons : ∀ {n : ℕ} (v : Fin (n + 1) → ℝ) (b : Bool) (ε : Fin n → Bool),
+  Degree2RademacherChaos.Internal.linForm v (Fin.cons b ε) =
+    v 0 * Degree2RademacherChaos.sign b + Degree2RademacherChaos.Internal.linForm (fun i => v i.succ) ε
+'Degree2RademacherChaos.Internal.linForm_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.linForm_flip_of_zero : ∀ {n : ℕ} (v : Fin n → ℝ) (a : Fin n),
+  v a = 0 →
+    ∀ (ε : Fin n → Bool),
+      Degree2RademacherChaos.Internal.linForm v (Degree2RademacherChaos.Internal.flipAt a ε) =
+        Degree2RademacherChaos.Internal.linForm v ε
+'Degree2RademacherChaos.Internal.linForm_flip_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.linForm_moment4 : ∀ {n : ℕ} (v : Fin n → ℝ),
+  1 / 2 ^ n * ∑ ε, Degree2RademacherChaos.Internal.linForm v ε ^ 4 = 3 * (∑ a, v a ^ 2) ^ 2 - 2 * ∑ a, v a ^ 4
+'Degree2RademacherChaos.Internal.linForm_moment4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.linForm_moments : ∀ (n : ℕ) (v : Fin n → ℝ),
+  1 / 2 ^ n * ∑ ε, Degree2RademacherChaos.Internal.linForm v ε ^ 2 = ∑ a, v a ^ 2 ∧
+    1 / 2 ^ n * ∑ ε, Degree2RademacherChaos.Internal.linForm v ε ^ 4 = 3 * (∑ a, v a ^ 2) ^ 2 - 2 * ∑ a, v a ^ 4
+'Degree2RademacherChaos.Internal.linForm_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.linSum_cons : ∀ {n : ℕ} (v : Fin (n + 1) → ℝ) (b : Bool) (ε : Fin n → Bool),
+  ∑ i, v i * Degree2RademacherChaos.sign (Fin.cons b ε i) =
+    v 0 * Degree2RademacherChaos.sign b + ∑ i, v i.succ * Degree2RademacherChaos.sign (ε i)
+'Degree2RademacherChaos.Internal.linSum_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.linSum_moment2 : ∀ {n : ℕ} (v : Fin n → ℝ),
+  1 / 2 ^ n * ∑ ε, (∑ i, v i * Degree2RademacherChaos.sign (ε i)) ^ 2 = ∑ a, v a ^ 2
+'Degree2RademacherChaos.Internal.linSum_moment2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.linSum_moment4 : ∀ {n : ℕ} (v : Fin n → ℝ),
+  1 / 2 ^ n * ∑ ε, (∑ i, v i * Degree2RademacherChaos.sign (ε i)) ^ 4 = 3 * (∑ a, v a ^ 2) ^ 2 - 2 * ∑ a, v a ^ 4
+'Degree2RademacherChaos.Internal.linSum_moment4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.linSum_moments : ∀ (n : ℕ) (v : Fin n → ℝ),
+  1 / 2 ^ n * ∑ ε, (∑ i, v i * Degree2RademacherChaos.sign (ε i)) ^ 2 = ∑ a, v a ^ 2 ∧
+    1 / 2 ^ n * ∑ ε, (∑ i, v i * Degree2RademacherChaos.sign (ε i)) ^ 4 = 3 * (∑ a, v a ^ 2) ^ 2 - 2 * ∑ a, v a ^ 4
+'Degree2RademacherChaos.Internal.linSum_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.moment2_eq : ∀ {n : ℕ} (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.moment2 W = ∑ i, ∑ j, if i < j then W i j ^ 2 else 0
+'Degree2RademacherChaos.Internal.moment2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.moment4_eq_m4form : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W → Degree2RademacherChaos.moment4 W = Degree2RademacherChaos.Internal.m4form W
+'Degree2RademacherChaos.Internal.moment4_eq_m4form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.offdiag_pair_cs : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    ∀ (i k : Fin n), i ≠ k → (∑ j, W i j * W j k) ^ 2 ≤ (↑n - 2) * ∑ j, W i j ^ 2 * W j k ^ 2
+'Degree2RademacherChaos.Internal.offdiag_pair_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.offdiag_shift_sq : ∀ {n : ℕ} (v : Fin n → ℝ) (M : Fin n → Fin n → ℝ),
+  (∑ i, ∑ k, if i = k then 0 else (v i * v k + M i k) ^ 2) =
+    ((∑ i, ∑ k, if i = k then 0 else M i k ^ 2) + 2 * ∑ i, ∑ k, if i = k then 0 else v i * v k * M i k) +
+        (∑ a, v a ^ 2) ^ 2 -
+      ∑ a, v a ^ 4
+'Degree2RademacherChaos.Internal.offdiag_shift_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.offdiag_sq_sum : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    (∑ i, ∑ k, if i = k then 0 else ∑ j, W i j ^ 2 * W j k ^ 2) = ∑ i, (∑ j, W i j ^ 2) ^ 2 - ∑ i, ∑ j, W i j ^ 4
+'Degree2RademacherChaos.Internal.offdiag_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.offdiag_sum_succ : ∀ {n : ℕ} (M : Fin (n + 1) → Fin (n + 1) → ℝ),
+  (∑ i, ∑ k, if i = k then 0 else M i k ^ 2) =
+    ∑ k, M 0 k.succ ^ 2 + ∑ i, M i.succ 0 ^ 2 + ∑ i, ∑ k, if i = k then 0 else M i.succ k.succ ^ 2
+'Degree2RademacherChaos.Internal.offdiag_sum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.peel_D : ∀ {n : ℕ} (W : Fin (n + 1) → Fin (n + 1) → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    ∑ i, (∑ j, W i j ^ 2) ^ 2 =
+      ∑ i, (∑ j, Degree2RademacherChaos.Internal.peelW W i j ^ 2) ^ 2 +
+            2 *
+              ∑ a,
+                Degree2RademacherChaos.Internal.peelV W a ^ 2 * ∑ j, Degree2RademacherChaos.Internal.peelW W a j ^ 2 +
+          (∑ a, Degree2RademacherChaos.Internal.peelV W a ^ 2) ^ 2 +
+        ∑ a, Degree2RademacherChaos.Internal.peelV W a ^ 4
+'Degree2RademacherChaos.Internal.peel_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.peel_O : ∀ {n : ℕ} (W : Fin (n + 1) → Fin (n + 1) → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    (∑ i, ∑ k, if i = k then 0 else (∑ j, W i j * W j k) ^ 2) =
+      ((∑ i,
+                ∑ k,
+                  if i = k then 0
+                  else
+                    (∑ j, Degree2RademacherChaos.Internal.peelW W i j * Degree2RademacherChaos.Internal.peelW W j k) ^
+                      2) +
+              2 *
+                ∑ i,
+                  (∑ j, Degree2RademacherChaos.Internal.peelW W i j * Degree2RademacherChaos.Internal.peelV W j) ^ 2 +
+            2 *
+              ∑ a,
+                ∑ b,
+                  if a = b then 0
+                  else
+                    Degree2RademacherChaos.Internal.peelV W a * Degree2RademacherChaos.Internal.peelV W b *
+                      ∑ c, Degree2RademacherChaos.Internal.peelW W a c * Degree2RademacherChaos.Internal.peelW W c b) +
+          (∑ a, Degree2RademacherChaos.Internal.peelV W a ^ 2) ^ 2 -
+        ∑ a, Degree2RademacherChaos.Internal.peelV W a ^ 4
+'Degree2RademacherChaos.Internal.peel_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.peel_Q : ∀ {n : ℕ} (W : Fin (n + 1) → Fin (n + 1) → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    ∑ i, ∑ j, W i j ^ 4 =
+      ∑ i, ∑ j, Degree2RademacherChaos.Internal.peelW W i j ^ 4 + 2 * ∑ a, Degree2RademacherChaos.Internal.peelV W a ^ 4
+'Degree2RademacherChaos.Internal.peel_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.peel_mixed_moment : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    ∀ (v : Fin n → ℝ),
+      1 / 2 ^ n * ∑ ε, Degree2RademacherChaos.chaos2 W ε ^ 2 * Degree2RademacherChaos.Internal.linForm v ε ^ 2 =
+        (1 / 2 * ∑ i, ∑ j, W i j ^ 2) * ∑ a, v a ^ 2 + 2 * ∑ a, ∑ b, if a = b then 0 else v a * v b * ∑ c, W a c * W c b
+'Degree2RademacherChaos.Internal.peel_mixed_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.peel_moment4 : ∀ {n : ℕ} (W : Fin (n + 1) → Fin (n + 1) → ℝ),
+  Degree2RademacherChaos.moment4 W =
+    Degree2RademacherChaos.moment4 (Degree2RademacherChaos.Internal.peelW W) +
+        6 *
+          (1 / 2 ^ n *
+            ∑ ε,
+              Degree2RademacherChaos.chaos2 (Degree2RademacherChaos.Internal.peelW W) ε ^ 2 *
+                Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Internal.peelV W) ε ^ 2) +
+      1 / 2 ^ n * ∑ ε, Degree2RademacherChaos.Internal.linForm (Degree2RademacherChaos.Internal.peelV W) ε ^ 4
+'Degree2RademacherChaos.Internal.peel_moment4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.peel_recombine : ∀ {n : ℕ} (W : Fin (n + 1) → Fin (n + 1) → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    Degree2RademacherChaos.Internal.m4form W =
+      Degree2RademacherChaos.Internal.m4form (Degree2RademacherChaos.Internal.peelW W) +
+          6 *
+            ((1 / 2 * ∑ i, ∑ j, Degree2RademacherChaos.Internal.peelW W i j ^ 2) *
+                ∑ a, Degree2RademacherChaos.Internal.peelV W a ^ 2 +
+              2 *
+                ∑ a,
+                  ∑ b,
+                    if a = b then 0
+                    else
+                      Degree2RademacherChaos.Internal.peelV W a * Degree2RademacherChaos.Internal.peelV W b *
+                        ∑ c,
+                          Degree2RademacherChaos.Internal.peelW W a c * Degree2RademacherChaos.Internal.peelW W c b) +
+        (3 * (∑ a, Degree2RademacherChaos.Internal.peelV W a ^ 2) ^ 2 -
+          2 * ∑ a, Degree2RademacherChaos.Internal.peelV W a ^ 4)
+'Degree2RademacherChaos.Internal.peel_recombine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.peel_t : ∀ {n : ℕ} (W : Fin (n + 1) → Fin (n + 1) → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    ∑ i, ∑ j, W i j ^ 2 =
+      ∑ i, ∑ j, Degree2RademacherChaos.Internal.peelW W i j ^ 2 + 2 * ∑ a, Degree2RademacherChaos.Internal.peelV W a ^ 2
+'Degree2RademacherChaos.Internal.peel_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.sign_flipAt : ∀ {n : ℕ} (p x : Fin n) (ε : Fin n → Bool),
+  Degree2RademacherChaos.sign (Degree2RademacherChaos.Internal.flipAt p ε x) =
+    if x = p then -Degree2RademacherChaos.sign (ε x) else Degree2RademacherChaos.sign (ε x)
+'Degree2RademacherChaos.Internal.sign_flipAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.sum_eq_zero_of_flip_neg : ∀ {n : ℕ} (p : Fin n) (F : (Fin n → Bool) → ℝ),
+  (∀ (ε : Fin n → Bool), F (Degree2RademacherChaos.Internal.flipAt p ε) = -F ε) → ∑ ε, F ε = 0
+'Degree2RademacherChaos.Internal.sum_eq_zero_of_flip_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.sum_sign_four : ∀ {n : ℕ} (i j k l : Fin n),
+  i < j →
+    k < l →
+      ∑ ε,
+          Degree2RademacherChaos.sign (ε i) * Degree2RademacherChaos.sign (ε j) * Degree2RademacherChaos.sign (ε k) *
+            Degree2RademacherChaos.sign (ε l) =
+        if i = k ∧ j = l then 2 ^ n else 0
+'Degree2RademacherChaos.Internal.sum_sign_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree2RademacherChaos.Internal.sum_sq_erase_eq : ∀ (n : ℕ) (W : Fin n → Fin n → ℝ) (i k : Fin n),
+  ∑ j, (if j = k then 0 else W i j) ^ 2 = ∑ j, W i j ^ 2 - W i k ^ 2
+'Degree2RademacherChaos.Internal.sum_sq_erase_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Degree2RademacherChaos.Internal.sym_mulVec_sq_sum : ∀ {n : ℕ} (W : Fin n → Fin n → ℝ),
+  Degree2RademacherChaos.IsHollowSym W →
+    ∀ (v : Fin n → ℝ),
+      ∑ i, (∑ j, W i j * v j) ^ 2 =
+        ∑ a, v a ^ 2 * ∑ j, W a j ^ 2 + ∑ a, ∑ b, if a = b then 0 else v a * v b * ∑ c, W a c * W c b
+'Degree2RademacherChaos.Internal.sym_mulVec_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,127 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "Degree2RademacherChaos.IsHollowSym",
+      "type": "{n : ℕ} → (Fin n → Fin n → ℝ) → Prop",
+      "value": "fun {n : ℕ} (W : Fin n → Fin n → ℝ) => (∀ (i j : Fin n), W i j = W j i) ∧ ∀ (i : Fin n), W i i = 0"
+    },
+    {
+      "kind": "def",
+      "name": "Degree2RademacherChaos.chaos2",
+      "type": "{n : ℕ} → (Fin n → Fin n → ℝ) → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (W : Fin n → Fin n → ℝ) (ε : Fin n → Bool) =>\n  ∑ i : Fin n,\n    ∑ j : Fin n, if i < j then W i j * Degree2RademacherChaos.sign (ε i) * Degree2RademacherChaos.sign (ε j) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "Degree2RademacherChaos.completeW",
+      "type": "(n : ℕ) → Fin n → Fin n → ℝ",
+      "value": "fun (n : ℕ) (i j : Fin n) => if i = j then 0 else 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "Degree2RademacherChaos.moment2.eq_1",
+          "statement": "∀ {n : ℕ} (W : Fin n → Fin n → ℝ), Degree2RademacherChaos.moment2 W = 1 / 2 ^ n * ∑ ε : Fin n → Bool, Degree2RademacherChaos.chaos2 W ε ^ 2"
+        }
+      ],
+      "kind": "def",
+      "name": "Degree2RademacherChaos.moment2",
+      "type": "{n : ℕ} → (Fin n → Fin n → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (W : Fin n → Fin n → ℝ) => 1 / 2 ^ n * ∑ ε : Fin n → Bool, Degree2RademacherChaos.chaos2 W ε ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "Degree2RademacherChaos.moment4",
+      "type": "{n : ℕ} → (Fin n → Fin n → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (W : Fin n → Fin n → ℝ) => 1 / 2 ^ n * ∑ ε : Fin n → Bool, Degree2RademacherChaos.chaos2 W ε ^ 4"
+    },
+    {
+      "kind": "def",
+      "name": "Degree2RademacherChaos.sign",
+      "type": "Bool → ℝ",
+      "value": "fun (b : Bool) => if b = true then 1 else -1"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Degree2RademacherChaos.moment2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Degree2RademacherChaos.moment4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Degree2RademacherChaos.complete_graph_sharp_all_n",
+      "statement": "∀ (n : ℕ), 2 ≤ n → Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.completeW n) ∧ ↑n * (↑n - 1) * Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW n) = (15 * ↑n ^ 2 - 63 * ↑n + 68) * Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW n) ^ 2",
+      "statement_sha256": "770de040ae81f9906529f18b9c74de90e6c3dda27d7bf08c56f51a165c985fa6",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → Degree2RademacherChaos.IsHollowSym (Degree2RademacherChaos.completeW n) ∧ (↑n : ℝ) * ((↑n : ℝ) - 1) * Degree2RademacherChaos.moment4 (Degree2RademacherChaos.completeW n) = (15 * (↑n : ℝ) ^ 2 - 63 * (↑n : ℝ) + 68) * Degree2RademacherChaos.moment2 (Degree2RademacherChaos.completeW n) ^ 2"
+    },
+    {
+      "name": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
+      "statement": "∃ (W : Fin 4 → Fin 4 → ℝ), Degree2RademacherChaos.IsHollowSym W ∧ (∑ i : Fin 4, ∑ j : Fin 4, if i < j then W i j ^ 2 else 0) = 2 ∧ (6 * ∑ j : Fin 4, (∑ i : Fin 4, W i j ^ 2) ^ 2 - 4 * ∑ i : Fin 4, ∑ j : Fin 4, if i < j then W i j ^ 4 else 0) < (24 * 4 - 32) / (4 * 3) * (∑ i : Fin 4, ∑ j : Fin 4, if i < j then W i j ^ 2 else 0) ^ 2",
+      "statement_sha256": "3f0f6f323274fecee7137a3e18a978cbc635545c0c2a39479ad13b84e78034d3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (W : Fin n → Fin n → ℝ), Degree2RademacherChaos.IsHollowSym W → ↑n * (↑n - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * ↑n ^ 2 - 63 * ↑n + 68) * Degree2RademacherChaos.moment2 W ^ 2",
+      "statement_sha256": "b197aa6a1aea3b294716b22ca21a6d8bebed3b2dcc5c3d33e29f7748e0b71de2",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ (W : Fin n → Fin n → ℝ), Degree2RademacherChaos.IsHollowSym W → (↑n : ℝ) * ((↑n : ℝ) - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * (↑n : ℝ) ^ 2 - 63 * (↑n : ℝ) + 68) * Degree2RademacherChaos.moment2 W ^ 2"
+    },
+    {
+      "name": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2",
+      "statement": "∀ (W : Fin 2 → Fin 2 → ℝ), Degree2RademacherChaos.IsHollowSym W → 2 * (2 - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * 2 ^ 2 - 63 * 2 + 68) * Degree2RademacherChaos.moment2 W ^ 2",
+      "statement_sha256": "e65dad1eea0d46b196551d4c382c0a86a652ff64d94c0fffbd3afaf4584b1bc0"
+    },
+    {
+      "name": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3",
+      "statement": "∀ (W : Fin 3 → Fin 3 → ℝ), Degree2RademacherChaos.IsHollowSym W → 3 * (3 - 1) * Degree2RademacherChaos.moment4 W ≤ (15 * 3 ^ 2 - 63 * 3 + 68) * Degree2RademacherChaos.moment2 W ^ 2",
+      "statement_sha256": "d653f839e9ecc19994d15687e563f7665fc4526b512c795029aacc570b6b161d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
+      "statement": "∀ (n : ℕ), 3 ≤ n → (15 * ↑n ^ 2 - 63 * ↑n + 68) / (↑n * (↑n - 1)) < (15 * ↑n ^ 2 - 39 * ↑n + 36) / (↑n * (↑n - 1))",
+      "statement_sha256": "9cceb98cbe8d84886c6a7dd73017268ff2d5afded139577bc4fe4053a416dcdb",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → (15 * (↑n : ℝ) ^ 2 - 63 * (↑n : ℝ) + 68) / ((↑n : ℝ) * ((↑n : ℝ) - 1)) < (15 * (↑n : ℝ) ^ 2 - 39 * (↑n : ℝ) + 36) / ((↑n : ℝ) * ((↑n : ℝ) - 1))"
+    }
+  ]
+}
