@@ -7,4 +7,4 @@
 - `Sharpness.lean`: universal `K_n` sharpness, `n = 2` and `n = 3` proofs, scalar comparison with the informal Gaussian `K_n` kurtosis formula, and `n = 4` decoupling obstruction.
 - `Main.lean`: vertex-peeling fourth-moment identity and coupled three-term SOS proof of `degree2_rademacher_chaos_kurtosis_le`.
 - `Sanity.lean`: 17 public theorems: tests of the 6 specification definitions and hypothesis-satisfiability witnesses.
-- `Verify.lean`: `#check` and `#print axioms` across all 12 public API declarations.
+- `Verify.lean`: 61 explicit `#check` / `#print axioms` queries: the 12 core declarations (6 specification definitions and 6 compared theorems) plus 49 supporting lemmas. Public helper definitions under `Degree2RademacherChaos.Internal` (for example `Internal.flipEquiv`, `Internal.m4form`) are outside the standalone query list and are covered only through the axiom closures of the theorems that use them.

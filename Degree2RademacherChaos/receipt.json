@@ -17,7 +17,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 94,
+      "line": 96,
       "kind": "division_operator",
       "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
       "snippet": "((24 * (4 : ℝ) - 32) / (4 * 3)) *",
@@ -32,7 +32,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 92,
+      "line": 94,
       "kind": "nat_truncating_sub",
       "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
       "snippet": "6 * (∑ j : Fin 4, (∑ i : Fin 4, (W i j) ^ 2) ^ 2) -",
@@ -54,7 +54,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 65,
+      "line": 67,
       "kind": "nat_truncating_sub",
       "declaration": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2",
       "snippet": "((2 : ℝ) * ((2 : ℝ) - 1)) * moment4 W ≤",
@@ -65,7 +65,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 72,
+      "line": 74,
       "kind": "nat_truncating_sub",
       "declaration": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3",
       "snippet": "((3 : ℝ) * ((3 : ℝ) - 1)) * moment4 W ≤",
@@ -76,7 +76,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 82,
+      "line": 84,
       "kind": "division_operator",
       "declaration": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
       "snippet": "(15 * (n : ℝ) ^ 2 - 63 * (n : ℝ) + 68) / ((n : ℝ) * ((n : ℝ) - 1)) <",
@@ -91,7 +91,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 82,
+      "line": 84,
       "kind": "nat_truncating_sub",
       "declaration": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
       "snippet": "(15 * (n : ℝ) ^ 2 - 63 * (n : ℝ) + 68) / ((n : ℝ) * ((n : ℝ) - 1)) <",
@@ -152,7 +152,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "Degree2RademacherChaos/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "c8dfec58fcdcca994053c46324dbf582413372b98d6ab5f662d0615b64740c2a",
+  "sources_sha256": "4421151b352780dd0fb686ce252c1d1c432741a317e69f59bd1bed83cd1ad447",
   "per_file_sha256": {
     "Degree2RademacherChaos.lean": "0a28337777943fecf3047534e506d7ab38b2ba86173e007eb9d04f71829713aa",
     "Degree2RademacherChaos/CubeOrthogonality.lean": "52474204e0118fc12d17e98d0100004aace124f92f183f375d79cba537f704da",
@@ -161,7 +161,7 @@
     "Degree2RademacherChaos/Main.lean": "732fce3177eb69cf14049e830c9728d962d3c1c5b555190d963d3483bf493024",
     "Degree2RademacherChaos/MatrixBounds.lean": "49a60b70fb64dc95286253b1273e3a322c9f6ef37e891ff565bdabfeb6004f92",
     "Degree2RademacherChaos/Sanity.lean": "9001dbcd0363de59cbaf4f574ea852879b2beea3069b2e1a8b34a2d9a59d8f96",
-    "Degree2RademacherChaos/Sharpness.lean": "5489ade717675b2b63bde91b07f333c9ea1f7e45f044ec2067777d54f001c62e",
+    "Degree2RademacherChaos/Sharpness.lean": "a1cb559596c8598a436c4f29faec5fbae5fcd77623a03e2067bdd8fd003f7c74",
     "Degree2RademacherChaos/Verify.lean": "3172f2dbbfd05f7581d33ecf74d514952c150fde044deb4da1a458c2438257fb"
   },
   "inputs_sha256": {
@@ -172,7 +172,7 @@
     "Degree2RademacherChaos/LinearMoments.lean": "689d570f1c337f8caa2f9e06dedc6765298e9f9af43ea7532ffd9214007f2c07",
     "Degree2RademacherChaos/Main.lean": "732fce3177eb69cf14049e830c9728d962d3c1c5b555190d963d3483bf493024",
     "Degree2RademacherChaos/MatrixBounds.lean": "49a60b70fb64dc95286253b1273e3a322c9f6ef37e891ff565bdabfeb6004f92",
-    "Degree2RademacherChaos/Sharpness.lean": "5489ade717675b2b63bde91b07f333c9ea1f7e45f044ec2067777d54f001c62e",
+    "Degree2RademacherChaos/Sharpness.lean": "a1cb559596c8598a436c4f29faec5fbae5fcd77623a03e2067bdd8fd003f7c74",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "63957f57b124eb706e97d2dcccd41894b5c274fa848a06101659f1114c7f5711"
   },

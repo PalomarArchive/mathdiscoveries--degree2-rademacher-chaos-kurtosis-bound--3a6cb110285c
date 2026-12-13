@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "Degree2RademacherChaos",
   "spec_module": "Challenge",
-  "sources_sha256": "c8dfec58fcdcca994053c46324dbf582413372b98d6ab5f662d0615b64740c2a",
+  "sources_sha256": "4421151b352780dd0fb686ce252c1d1c432741a317e69f59bd1bed83cd1ad447",
   "verdict": "PASS",
   "scope": {
     "claims_total": 6,

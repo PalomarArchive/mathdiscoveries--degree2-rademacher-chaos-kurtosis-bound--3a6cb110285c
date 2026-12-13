@@ -249,7 +249,9 @@ theorem complete_graph_sharp_all_n (n : ℕ) (hn : 2 ≤ n) :
 
 /-! ### Complete base cases for `n = 2` and `n = 3` -/
 
-/-- **Complete `n = 2` proof:** `2 · moment4 W = 2 · (moment2 W)²` (exact equality). -/
+/-- **Complete `n = 2` proof** of the one-sided bound. The proof computes
+`2 · moment4 W = 2 · (moment2 W)²` and concludes `≤`; the exported statement is
+the inequality only, not a rewrite equality. -/
 theorem degree2_rademacher_chaos_kurtosis_n2
     (W : Fin 2 → Fin 2 → ℝ) (hW : IsHollowSym W) :
     ((2 : ℝ) * ((2 : ℝ) - 1)) * moment4 W ≤

@@ -59,7 +59,9 @@ theorem complete_graph_sharp_all_n (n : ℕ) (hn : 2 ≤ n) :
       (15 * (n : ℝ) ^ 2 - 63 * (n : ℝ) + 68) * (moment2 (completeW n)) ^ 2 := by
   sorry
 
-/-- Direct `n = 2` kurtosis bound (exact equality `2 · moment4 W = 2 · (moment2 W)²`). -/
+/-- Direct `n = 2` kurtosis bound. The statement is the one-sided inequality;
+its proof computes `2 · moment4 W = 2 · (moment2 W)²` internally, but this
+declaration exports only `≤` and cannot be used as a rewrite equality. -/
 theorem degree2_rademacher_chaos_kurtosis_n2
     (W : Fin 2 → Fin 2 → ℝ) (hW : IsHollowSym W) :
     ((2 : ℝ) * ((2 : ℝ) - 1)) * moment4 W ≤
