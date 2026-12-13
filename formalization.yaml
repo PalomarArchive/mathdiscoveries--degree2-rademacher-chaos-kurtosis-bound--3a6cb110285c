@@ -172,4 +172,4 @@ alignment:
       lean: "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4"
       module: "Challenge"
       status: proved
-      note: "Decoupled spectral/degree penalty fails on the n = 4 perfect matching M_2."
+      note: "Strict failure of the decoupled spectral/degree penalty at n = 4: the compared statement asserts existence of a hollow symmetric 4 x 4 weight matrix W violating the penalty (witnessed internally in the proof by the perfect matching M_2)."

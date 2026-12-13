@@ -85,8 +85,10 @@ theorem gaussian_chaos_exceeds_all_n_ge_3 (n : ℕ) (hn : 3 ≤ n) :
       (15 * (n : ℝ) ^ 2 - 39 * (n : ℝ) + 36) / ((n : ℝ) * ((n : ℝ) - 1)) := by
   sorry
 
-/-- Strict failure of separate spectral/degree decoupling at `n = 4` (witnessed by
-the perfect matching `M₂` with `A = 2` and `6 ∑ d_j² - 4 ∑ W_{ij}⁴ = 16 < 64 / 3`). -/
+/-- Strict failure of separate spectral/degree decoupling at `n = 4`: this
+compared existential statement asserts existence of a hollow symmetric `4 × 4`
+weight matrix `W` with `A = 2` and `6 ∑ d_j² - 4 ∑ W_{ij}⁴ < 64 / 3` (witnessed
+internally in the proof by the perfect matching `M₂` with value `16 < 64 / 3`). -/
 theorem decoupled_degree_penalty_fails_n4 :
     ∃ W : Fin 4 → Fin 4 → ℝ,
       IsHollowSym W ∧

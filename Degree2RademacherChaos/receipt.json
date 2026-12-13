@@ -17,7 +17,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 96,
+      "line": 98,
       "kind": "division_operator",
       "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
       "snippet": "((24 * (4 : ℝ) - 32) / (4 * 3)) *",
@@ -32,7 +32,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 94,
+      "line": 96,
       "kind": "nat_truncating_sub",
       "declaration": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
       "snippet": "6 * (∑ j : Fin 4, (∑ i : Fin 4, (W i j) ^ 2) ^ 2) -",

@@ -142,7 +142,7 @@
     {
       "decl": "Degree2RademacherChaos.sign",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger §1, line 5 (sign)",
+      "canonical_reference": "The informal claim ledger §1 (sign)",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
@@ -152,7 +152,7 @@
     {
       "decl": "Degree2RademacherChaos.IsHollowSym",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger §1, line 6 (IsHollowSym)",
+      "canonical_reference": "The informal claim ledger §1 (IsHollowSym)",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
@@ -162,7 +162,7 @@
     {
       "decl": "Degree2RademacherChaos.chaos2",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger §1, line 7 (chaos2)",
+      "canonical_reference": "The informal claim ledger §1 (chaos2)",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
@@ -172,7 +172,7 @@
     {
       "decl": "Degree2RademacherChaos.moment2",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger §1, line 8 (moment2)",
+      "canonical_reference": "The informal claim ledger §1 (moment2)",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
@@ -182,7 +182,7 @@
     {
       "decl": "Degree2RademacherChaos.moment4",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger §1, line 9 (moment4)",
+      "canonical_reference": "The informal claim ledger §1 (moment4)",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
@@ -192,7 +192,7 @@
     {
       "decl": "Degree2RademacherChaos.completeW",
       "discipline": "pure-math",
-      "canonical_reference": "The informal claim ledger §1, line 10 (completeW)",
+      "canonical_reference": "The informal claim ledger §1 (completeW)",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
