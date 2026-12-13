@@ -19,7 +19,8 @@ public import Mathlib.Tactic.FinCases
 
 Proves exact attainment on `completeW n` for all `n ≥ 2`, direct proofs for
 `n = 2` and `n = 3`, the scalar inequality against the informal finite-`n`
-Gaussian `K_n` kurtosis formula for all `n ≥ 3`, and failure of decoupled spectral/degree bounding at `n = 4`.
+Gaussian `K_n` kurtosis formula for all `n ≥ 3`, and existence of a hollow symmetric
+`4 × 4` counterexample to decoupled spectral/degree bounding at `n = 4`.
 -/
 
 @[expose] public section
@@ -330,8 +331,10 @@ theorem gaussian_chaos_exceeds_all_n_ge_3 (n : ℕ) (hn : 3 ≤ n) :
   have hden : 0 < (n : ℝ) * ((n : ℝ) - 1) := by nlinarith
   exact div_lt_div_of_pos_right (by linarith) hden
 
-/-- Strict failure of separate spectral/degree decoupling at `n = 4` (witnessed by
-the perfect matching `M₂` with `A = 2` and `6 ∑ d_j² - 4 ∑ W_{ij}⁴ = 16 < 64 / 3`). -/
+/-- Strict failure of separate spectral/degree decoupling at `n = 4`: this
+compared existential statement asserts existence of a hollow symmetric `4 × 4`
+weight matrix `W` with `A = 2` and `6 ∑ d_j² - 4 ∑ W_{ij}⁴ < 64 / 3` (witnessed
+internally in the proof by the perfect matching `M₂` with value `16 < 64 / 3`). -/
 theorem decoupled_degree_penalty_fails_n4 :
     ∃ W : Fin 4 → Fin 4 → ℝ,
       IsHollowSym W ∧

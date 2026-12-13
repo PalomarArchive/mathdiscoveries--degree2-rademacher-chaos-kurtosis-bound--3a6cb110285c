@@ -699,8 +699,11 @@ is informally the kurtosis of Gaussian chaos on `K_n`. Only the scalar inequalit
 explicit formulas is proved, in `gaussian_chaos_exceeds_all_n_ge_3`; the Gaussian identification
 is not formalized. Moreover, in the exact algebraic identity
 `E[f_W⁴] = 3 A² + 3 Tr(W⁴) - 6 ∑_j d_j² + 4 ∑_{i < j} W_{ij}⁴`, decoupling the spectral term
-`3 Tr(W⁴)` from the vertex-degree/edge penalty `-6 ∑_j d_j² + 4 ∑ W_{ij}⁴` strictly fails on the
-perfect matching `M₂` at `n = 4` (`4 < 16/3`, proved in `decoupled_degree_penalty_fails_n4`).
+`3 Tr(W⁴)` from the vertex-degree/edge penalty `-6 ∑_j d_j² + 4 ∑ W_{ij}⁴` fails at `n = 4`:
+`decoupled_degree_penalty_fails_n4` proves existence of a hollow symmetric `4 × 4` matrix with
+`A = 2` where `6 ∑ d_j² - 4 ∑ W_{ij}⁴ < ((24 · 4 - 32) / (4 · 3)) A²` (`64 / 3`); the perfect
+matching `M₂` calculation (giving `16 < 64 / 3`, i.e., `4 < 16 / 3` per unit `A²`) supplies the
+internal proof witness rather than a named-matrix conclusion of the compared theorem.
 -/
 theorem degree2_rademacher_chaos_kurtosis_le
     (n : ℕ) (hn : 2 ≤ n)

@@ -12,8 +12,9 @@ project:
     W = J_n - I_n; direct n = 2 and n = 3 proofs; the scalar inequality
     (15n^2 - 63n + 68)/(n(n - 1)) < (15n^2 - 39n + 36)/(n(n - 1)) for every
     n >= 3 (informally, the right side is the Gaussian K_n chaos kurtosis; that
-    identification is not formalized); and strict
-    failure of decoupled spectral/degree bounding on the n = 4 perfect matching.
+    identification is not formalized); and existence of a hollow symmetric 4 x 4
+    weight matrix with A = 2 violating the decoupled spectral/degree penalty
+    (witnessed internally in the proof by the perfect matching M_2).
     https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound
   authors:
     - "Tyler B. Hughes"

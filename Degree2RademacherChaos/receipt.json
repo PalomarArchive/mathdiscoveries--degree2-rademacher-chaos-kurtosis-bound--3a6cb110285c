@@ -152,16 +152,16 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "Degree2RademacherChaos/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "4421151b352780dd0fb686ce252c1d1c432741a317e69f59bd1bed83cd1ad447",
+  "sources_sha256": "e17b58960b2891f9e9245c4158992c8df8a41add46bd0ef72bd096f4797b5d45",
   "per_file_sha256": {
     "Degree2RademacherChaos.lean": "0a28337777943fecf3047534e506d7ab38b2ba86173e007eb9d04f71829713aa",
     "Degree2RademacherChaos/CubeOrthogonality.lean": "52474204e0118fc12d17e98d0100004aace124f92f183f375d79cba537f704da",
     "Degree2RademacherChaos/Defs.lean": "66991404f4fd53770ef801fa0c3c23e39022202657b91d674688cbae9c3367a6",
     "Degree2RademacherChaos/LinearMoments.lean": "689d570f1c337f8caa2f9e06dedc6765298e9f9af43ea7532ffd9214007f2c07",
-    "Degree2RademacherChaos/Main.lean": "732fce3177eb69cf14049e830c9728d962d3c1c5b555190d963d3483bf493024",
+    "Degree2RademacherChaos/Main.lean": "83708653f6303034f5152e0e98e930ece68b93f9eb787d9c88ef3d37a4774010",
     "Degree2RademacherChaos/MatrixBounds.lean": "49a60b70fb64dc95286253b1273e3a322c9f6ef37e891ff565bdabfeb6004f92",
     "Degree2RademacherChaos/Sanity.lean": "9001dbcd0363de59cbaf4f574ea852879b2beea3069b2e1a8b34a2d9a59d8f96",
-    "Degree2RademacherChaos/Sharpness.lean": "a1cb559596c8598a436c4f29faec5fbae5fcd77623a03e2067bdd8fd003f7c74",
+    "Degree2RademacherChaos/Sharpness.lean": "b9471d08c08b879b097d9a721c56492e29a18ae2446816c6d99b1d08037ea5cb",
     "Degree2RademacherChaos/Verify.lean": "3172f2dbbfd05f7581d33ecf74d514952c150fde044deb4da1a458c2438257fb"
   },
   "inputs_sha256": {
@@ -170,9 +170,9 @@
     "Degree2RademacherChaos/CubeOrthogonality.lean": "52474204e0118fc12d17e98d0100004aace124f92f183f375d79cba537f704da",
     "Degree2RademacherChaos/Defs.lean": "66991404f4fd53770ef801fa0c3c23e39022202657b91d674688cbae9c3367a6",
     "Degree2RademacherChaos/LinearMoments.lean": "689d570f1c337f8caa2f9e06dedc6765298e9f9af43ea7532ffd9214007f2c07",
-    "Degree2RademacherChaos/Main.lean": "732fce3177eb69cf14049e830c9728d962d3c1c5b555190d963d3483bf493024",
+    "Degree2RademacherChaos/Main.lean": "83708653f6303034f5152e0e98e930ece68b93f9eb787d9c88ef3d37a4774010",
     "Degree2RademacherChaos/MatrixBounds.lean": "49a60b70fb64dc95286253b1273e3a322c9f6ef37e891ff565bdabfeb6004f92",
-    "Degree2RademacherChaos/Sharpness.lean": "a1cb559596c8598a436c4f29faec5fbae5fcd77623a03e2067bdd8fd003f7c74",
+    "Degree2RademacherChaos/Sharpness.lean": "b9471d08c08b879b097d9a721c56492e29a18ae2446816c6d99b1d08037ea5cb",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "63957f57b124eb706e97d2dcccd41894b5c274fa848a06101659f1114c7f5711"
   },

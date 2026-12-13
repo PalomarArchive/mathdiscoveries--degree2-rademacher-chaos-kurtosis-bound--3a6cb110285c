@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "4902f7e71b28d302e0a8955ce24676248add1357e166111e763daef436cc6ec2",
+      "source_sha256": "287a42f0a7606719c3cca2a61361cde93467adc49faa403b95858368d3ce6528",
       "source_lines": 54,
-      "reader_sha256": "ab779ef049a8065904b1dcd35808e956f9ce9a60de8b46a3f3bed4852664c5e6",
+      "reader_sha256": "0900407edd095ac0ca63399518affad016c8415df643391177c598a6df56584f",
       "reader_lines": 59,
       "summary": "standalone reader metadata export"
     },
@@ -97,10 +97,10 @@
     },
     {
       "path": "Degree2RademacherChaos/Main.lean",
-      "source_sha256": "732fce3177eb69cf14049e830c9728d962d3c1c5b555190d963d3483bf493024",
-      "source_lines": 755,
-      "reader_sha256": "732fce3177eb69cf14049e830c9728d962d3c1c5b555190d963d3483bf493024",
-      "reader_lines": 755,
+      "source_sha256": "83708653f6303034f5152e0e98e930ece68b93f9eb787d9c88ef3d37a4774010",
+      "source_lines": 758,
+      "reader_sha256": "83708653f6303034f5152e0e98e930ece68b93f9eb787d9c88ef3d37a4774010",
+      "reader_lines": 758,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "3e74a04e881e3e4de74fc74990dd9ab92906a73594f096ab663d9062ebf1e6da",
       "dossier_code_sha256": "be6e87272fcf5f021c13f25248e775172dd0763e0ef4d0d4c8c4d4fd7052c381",
@@ -301,10 +301,10 @@
     },
     {
       "path": "Degree2RademacherChaos/Sharpness.lean",
-      "source_sha256": "a1cb559596c8598a436c4f29faec5fbae5fcd77623a03e2067bdd8fd003f7c74",
-      "source_lines": 356,
-      "reader_sha256": "a1cb559596c8598a436c4f29faec5fbae5fcd77623a03e2067bdd8fd003f7c74",
-      "reader_lines": 356,
+      "source_sha256": "b9471d08c08b879b097d9a721c56492e29a18ae2446816c6d99b1d08037ea5cb",
+      "source_lines": 359,
+      "reader_sha256": "b9471d08c08b879b097d9a721c56492e29a18ae2446816c6d99b1d08037ea5cb",
+      "reader_lines": 359,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "ef499453d758b74e276daeed99853cc93af5275e40c6079c5b91ccdb827589fe",
       "dossier_code_sha256": "1c06693fb2b9a74f007736defd4b23ff2cbd970c6f4ba7ffc8bda4ae80f1c6dd",
@@ -387,15 +387,15 @@
       "path": "Degree2RademacherChaos/fidelity.json",
       "source_sha256": "30b9b3e1f91c04c3b77d9f9da2bd145be07d1319de26fec95607d17a9b077ebd",
       "source_lines": 247,
-      "reader_sha256": "a5ac663b3641658c4f0e2417c19d83441b9a93870f5fb9a2a877e7b43d54faa0",
+      "reader_sha256": "7c3dcf172ee6c02ba05825b73d6a7c9b26243fc597c050e92034bdbdc9d9f481",
       "reader_lines": 204,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "Degree2RademacherChaos/receipt.json",
-      "source_sha256": "a55a7557e0336d28f73271baed1c8da379270cba84300c89b956443a976960d6",
-      "source_lines": 1247,
-      "reader_sha256": "5ba6964951849559ebf1e5b352f515f35ca1b75f7a13bff50eac7c87c77982d1",
+      "source_sha256": "a9c1cb80a4b0aa94926f3fca0f16e3c38a536692253c8b48f87e6a2ce0ca58c7",
+      "source_lines": 1249,
+      "reader_sha256": "3fe18ba72abef2cbd78beb5f87625df6c235d75ceeea9f1626d81d180e3524b7",
       "reader_lines": 1147,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -409,10 +409,10 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "329682eefb72f790d1fc05fb053453c563e767ca7fd09eea9a8528de567cd032",
-      "source_lines": 175,
-      "reader_sha256": "5c0dcf02b4fab760bb91414508048d4525f5d09f9e757b510d790889ad2a36e8",
-      "reader_lines": 175,
+      "source_sha256": "01487a62f3a3961c2a54747086061f4611cc361b2719e7e97e3d2bc754e0e1b7",
+      "source_lines": 176,
+      "reader_sha256": "48cb5b00abaf3aef0c78e611716b8addbe06249d3c6733dcf47fdbdedd0bac52",
+      "reader_lines": 176,
       "summary": "standalone reader metadata export"
     },
     {
