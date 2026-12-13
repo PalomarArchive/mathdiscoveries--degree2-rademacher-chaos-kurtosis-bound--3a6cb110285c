@@ -684,15 +684,20 @@ Main theorem: sharp `(15 n² - 63 n + 68) / (n (n - 1))` finite-dimensional degr
 For every `n ≥ 2` and every hollow symmetric real weight matrix `W : Fin n → Fin n → ℝ`,
 the degree-2 homogeneous Rademacher chaos `f_W(ε) = ∑_{i < j} W_{ij} ε_i ε_j` satisfies
 `n (n - 1) · E_ε[f_W(ε)⁴] ≤ (15 n² - 63 n + 68) · (E_ε[f_W(ε)²])²`,
-equivalently `E[f_W⁴] / (E[f_W²])² ≤ (15 n² - 63 n + 68) / (n (n - 1)) = 15 - (48 n - 68) / (n (n - 1))`.
+and hence, whenever `E[f_W²] > 0` (so `W ≠ 0` and the kurtosis is defined),
+`E[f_W⁴] / (E[f_W²])² ≤ (15 n² - 63 n + 68) / (n (n - 1)) = 15 - (48 n - 68) / (n (n - 1))`.
+At `W = 0` both moments vanish and the quotient is undefined; the cross-multiplied
+form above holds trivially.
 
 Equality holds universally for every `n ≥ 2` on the complete-graph uniform chaos `W = J_n - I_n`
 (`n = 2: 1`, `n = 3: 7/3`, `n = 4: 14/3`, `n = 5: 32/5`, ..., `→ 15`, proved below in
 `complete_graph_sharp_all_n`). Complete proofs are given below for `n = 2`
 (`degree2_rademacher_chaos_kurtosis_n2`) and `n = 3` (`degree2_rademacher_chaos_kurtosis_n3`).
-This strictly beats Bonami–Beckner (`81`), asymptotic Gaussian chaos (`15`), and even finite-`n`
-Gaussian chaos on `K_n` (`(15 n² - 39 n + 36) / (n (n - 1))`, proved to strictly exceed
-at every `n ≥ 3` in `gaussian_chaos_exceeds_all_n_ge_3`). Moreover, in the exact algebraic identity
+Informal context: this ceiling is below the Bonami–Beckner constant (`81`), the asymptotic
+Gaussian chaos value (`15`), and the finite-`n` value `(15 n² - 39 n + 36) / (n (n - 1))`, which
+is informally the kurtosis of Gaussian chaos on `K_n`. Only the scalar inequality between the two
+explicit formulas is proved, in `gaussian_chaos_exceeds_all_n_ge_3`; the Gaussian identification
+is not formalized. Moreover, in the exact algebraic identity
 `E[f_W⁴] = 3 A² + 3 Tr(W⁴) - 6 ∑_j d_j² + 4 ∑_{i < j} W_{ij}⁴`, decoupling the spectral term
 `3 Tr(W⁴)` from the vertex-degree/edge penalty `-6 ∑_j d_j² + 4 ∑ W_{ij}⁴` strictly fails on the
 perfect matching `M₂` at `n = 4` (`4 < 16/3`, proved in `decoupled_degree_penalty_fails_n4`).

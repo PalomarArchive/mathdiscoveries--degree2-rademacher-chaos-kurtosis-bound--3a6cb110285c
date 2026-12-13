@@ -9,8 +9,10 @@ project:
     W on Fin n, the homogeneous degree-2 Rademacher chaos f_W(eps) = sum_{i < j}
     W_{ij} eps_i eps_j obeys n(n - 1) E[f_W^4] <= (15n^2 - 63n + 68) (E[f_W^2])^2;
     universal exact attainment for all n >= 2 on the complete-graph uniform chaos
-    W = J_n - I_n; direct n = 2 and n = 3 proofs; strict domination by finite-n
-    Gaussian K_n chaos (15n^2 - 39n + 36)/(n(n - 1)) for every n >= 3; and strict
+    W = J_n - I_n; direct n = 2 and n = 3 proofs; the scalar inequality
+    (15n^2 - 63n + 68)/(n(n - 1)) < (15n^2 - 39n + 36)/(n(n - 1)) for every
+    n >= 3 (informally, the right side is the Gaussian K_n chaos kurtosis; that
+    identification is not formalized); and strict
     failure of decoupled spectral/degree bounding on the n = 4 perfect matching.
     https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound
   authors:
@@ -107,7 +109,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean intentionally holds the 6 Palomar Comparator specification sorry placeholders). Proves all 6 of 6 compared claims (6 of 6 main results, 6 of 6 abstract claims; 61 explicitly queried public declarations audited in Verify.lean, comprising 6 public definitions, 6 compared theorems, and 49 internal lemmas) unconditionally in pure-kernel Lean 4."
+  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean intentionally holds the 6 Palomar Comparator specification sorry placeholders). Proves all 6 of 6 compared claims (6 of 6 main results, 6 of 6 abstract claims; 61 explicit axiom queries in Verify.lean covering 6 specification definitions and 6 compared theorems (the 12 core API declarations) plus 49 supporting lemmas; internal helper definitions have no standalone query) unconditionally in pure-kernel Lean 4."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -133,7 +135,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via Degree2RademacherChaos/Verify.lean and Degree2RademacherChaos/Sanity.lean (61 explicitly queried public declarations in Verify.lean; 17 public Sanity theorems covering all 6 public definitions and all 5 binder-bearing compared theorems; zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean intentionally holds the 6 Palomar Comparator specification sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment recorded in Degree2RademacherChaos/fidelity.json maps all 6 formal Lean theorem statements against their informal mathematical statements, together with hypothesis-satisfiability witness references and all 10 footgun signoffs. No human mathematician has yet refereed the proof."
+  notes: "Checked via Degree2RademacherChaos/Verify.lean and Degree2RademacherChaos/Sanity.lean (61 explicit axiom queries in Verify.lean: 6 specification definitions, 6 compared theorems, and 49 supporting lemmas; internal helper definitions have no standalone query; 17 public Sanity theorems covering the 6 specification definitions in Challenge.lean and all 5 binder-bearing compared theorems; zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean intentionally holds the 6 Palomar Comparator specification sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment recorded in Degree2RademacherChaos/fidelity.json maps all 6 formal Lean theorem statements against their informal mathematical statements, together with hypothesis-satisfiability witness references and all 10 footgun signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "Degree2RademacherChaos"
@@ -162,7 +164,7 @@ alignment:
       lean: "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3"
       module: "Challenge"
       status: proved
-      note: "Universal Gaussianization failure: finite-n Gaussian K_n kurtosis strictly exceeds the Rademacher ceiling for all n >= 3."
+      note: "Scalar inequality (15n^2 - 63n + 68)/(n(n - 1)) < (15n^2 - 39n + 36)/(n(n - 1)) for all n >= 3. Identifying the right side with the kurtosis of the Gaussian quadratic form (1/2) g^T (J_n - I_n) g is an informal computation outside the Lean statement."
     - source: "C06 (Challenge.lean)"
       lean: "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4"
       module: "Challenge"

@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "02f7ed059f60e91cd5e48741d8c1da383dd30eafcc0e6f483450d5a70ce1d869",
+      "source_sha256": "4902f7e71b28d302e0a8955ce24676248add1357e166111e763daef436cc6ec2",
       "source_lines": 54,
-      "reader_sha256": "6ff8e10954197c908f501465469cff007567c0beee49a40e7c17b988dc960708",
+      "reader_sha256": "ab779ef049a8065904b1dcd35808e956f9ce9a60de8b46a3f3bed4852664c5e6",
       "reader_lines": 59,
       "summary": "standalone reader metadata export"
     },
@@ -19,35 +19,400 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "Challenge.lean",
+      "source_sha256": "5a53d2edb03fd47efffd6c0a03d7fd942ad4ba6da91c975938ab49fa9897785f",
+      "source_lines": 98,
+      "reader_sha256": "5a53d2edb03fd47efffd6c0a03d7fd942ad4ba6da91c975938ab49fa9897785f",
+      "reader_lines": 98,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bd4aaac0d3c2258ef69e1cef19eb34ec959468b60b3b1d47112426f3491ce05e",
+      "dossier_code_sha256": "ff6ba5278d1c7314d1b4e2e2fc8de1b692c40ea567b71a5fdd59397ba4e39420",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "Degree2RademacherChaos/Main.lean",
+      "source_sha256": "732fce3177eb69cf14049e830c9728d962d3c1c5b555190d963d3483bf493024",
+      "source_lines": 755,
+      "reader_sha256": "732fce3177eb69cf14049e830c9728d962d3c1c5b555190d963d3483bf493024",
+      "reader_lines": 755,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3e74a04e881e3e4de74fc74990dd9ab92906a73594f096ab663d9062ebf1e6da",
+      "dossier_code_sha256": "be6e87272fcf5f021c13f25248e775172dd0763e0ef4d0d4c8c4d4fd7052c381",
+      "dossier_doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          331,
+          false,
+          "decl_doc"
+        ],
+        [
+          337,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          364,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          442,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          461,
+          false,
+          "decl_doc"
+        ],
+        [
+          469,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          530,
+          false,
+          "decl_doc"
+        ],
+        [
+          562,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "Degree2RademacherChaos/Sanity.lean",
+      "source_sha256": "9001dbcd0363de59cbaf4f574ea852879b2beea3069b2e1a8b34a2d9a59d8f96",
+      "source_lines": 124,
+      "reader_sha256": "9001dbcd0363de59cbaf4f574ea852879b2beea3069b2e1a8b34a2d9a59d8f96",
+      "reader_lines": 124,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6451eaf0a35a10c7e4d0c0ab9b1799f21e0871504d4041768a07e9038d8251a6",
+      "dossier_code_sha256": "7cbc8dbcd53aad6d3947de8b8e8508716be7363f4146cae51e08e4a647f6bae4",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          24,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "Degree2RademacherChaos/Sharpness.lean",
+      "source_sha256": "5489ade717675b2b63bde91b07f333c9ea1f7e45f044ec2067777d54f001c62e",
+      "source_lines": 354,
+      "reader_sha256": "5489ade717675b2b63bde91b07f333c9ea1f7e45f044ec2067777d54f001c62e",
+      "reader_lines": 354,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ef499453d758b74e276daeed99853cc93af5275e40c6079c5b91ccdb827589fe",
+      "dossier_code_sha256": "1c06693fb2b9a74f007736defd4b23ff2cbd970c6f4ba7ffc8bda4ae80f1c6dd",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "mod_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "mod_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "Degree2RademacherChaos/Verify.lean",
+      "source_sha256": "3172f2dbbfd05f7581d33ecf74d514952c150fde044deb4da1a458c2438257fb",
+      "source_lines": 203,
+      "reader_sha256": "3172f2dbbfd05f7581d33ecf74d514952c150fde044deb4da1a458c2438257fb",
+      "reader_lines": 203,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a083ce2d8dae1eec8104f3931c616aab0ec8f3dd58d5d3548c3c47e32b6efc69",
+      "dossier_code_sha256": "1d36678a8224e75ca0b66fc43d181ade343b180cdc96f77228cbe0f53194ca27",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "Degree2RademacherChaos/fidelity.json",
       "source_sha256": "cf5ab0c0d20e16c1f624180eab3481a23a70a1daf15d1d78e0fa13af11c57b29",
       "source_lines": 243,
-      "reader_sha256": "0c9670cacf2ea0248cce309a49d0366bd6594c52174f3ee2dd20c570b5720c00",
-      "reader_lines": 199,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "101fa2c0209412377bacdf37af488b0c09704a13e877a805da4eea9ea4b1b316",
+      "reader_lines": 200,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "Degree2RademacherChaos/receipt.json",
-      "source_sha256": "ab891ce7e3d65eb00773e36d8a97883329619c617c7303bdd87a737f8893c899",
-      "source_lines": 1236,
-      "reader_sha256": "ef795ad52fa8a4311fd5872bd43efa5f566b660c2737631fc4f76210053e168a",
+      "source_sha256": "7583eadbdddfd58adc38b41b87a547279176c7ce2b7c9437c2d1f920d4810321",
+      "source_lines": 1250,
+      "reader_sha256": "e78fe60c215733bdfef196a06791347e18bb110ce9203c514fa4f0be3809cb06",
       "reader_lines": 1147,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "2d09bc9eacac2ee29f0dca65ee7d7c1dd6837c131fadb8bd6345d8299cfbfb64",
-      "source_lines": 35,
-      "reader_sha256": "897fb1807664239883ed5e333116e67531cc80a90dd4659d10b59eb576f011af",
-      "reader_lines": 37,
+      "source_sha256": "86f9386da52a236e5031813184c00dfff40120292eb4bb2f1c5133905c22ceab",
+      "source_lines": 37,
+      "reader_sha256": "2289b1dd324ad1ebdcc0fb048c435498614f1b9a5e46f704f30e90ca3026af85",
+      "reader_lines": 39,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "571659f2dd2f2b8a51afe4fea071cd8ed797601b61d16e67a9c0eadde92e54bd",
-      "source_lines": 170,
-      "reader_sha256": "c104ff9c232983d84bfde11344a4f31f2fc5a64712e4543ed8330330defd2f13",
-      "reader_lines": 170,
+      "source_sha256": "d26cd09d615bffdd0d930dacf996ba432389ebd0a466c694386ea01018be5cc9",
+      "source_lines": 172,
+      "reader_sha256": "35eeef10c1b6cc8b423addd85b5ef41dc16e2c13c79a5f23b740faa7dc3fda65",
+      "reader_lines": 172,
       "summary": "standalone reader metadata export"
     },
     {

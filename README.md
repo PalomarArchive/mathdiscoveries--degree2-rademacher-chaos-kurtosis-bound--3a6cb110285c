@@ -12,7 +12,7 @@ Standalone pure-kernel Lean 4 + Mathlib formalization (`Degree2RademacherChaos`)
 2. `Degree2RademacherChaos.complete_graph_sharp_all_n`: for all `n ≥ 2`, `completeW n` is hollow symmetric and attains exact equality.
 3. `Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2`: direct `n = 2` proof.
 4. `Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3`: direct `n = 3` proof (`6 · moment4 W ≤ 14 · (moment2 W)²`).
-5. `Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3`: finite-`n` Gaussian `K_n` kurtosis `(15 n² - 39 n + 36) / (n(n - 1))` strictly exceeds the Rademacher ceiling for all `n ≥ 3`.
+5. `Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3`: the scalar inequality `(15 n² - 63 n + 68) / (n(n - 1)) < (15 n² - 39 n + 36) / (n(n - 1))` for all `n ≥ 3`. Informally, the right side is the kurtosis of the Gaussian quadratic form `(1/2) gᵀ (J_n - I_n) g`; that identification is not formalized.
 6. `Degree2RademacherChaos.decoupled_degree_penalty_fails_n4`: existence of a hollow symmetric `4 × 4` matrix with `A = 2` where the decoupled spectral/degree penalty falls strictly below `((24 · 4 - 32) / (4 · 3)) A²`.
 
 ## Local Verification
@@ -22,7 +22,9 @@ lake build Degree2RademacherChaos Challenge Solution Degree2RademacherChaos.Sani
 lake env lean Degree2RademacherChaos/Verify.lean
 ```
 
-`Degree2RademacherChaos/Sanity.lean` provides `17` public theorems covering affirmative and negative tests for all `6` public definitions and explicit hypothesis-satisfiability witnesses for all `5` binder-bearing compared theorems.
+`Degree2RademacherChaos/Verify.lean` runs `61` explicit axiom queries: `6` specification definitions and `6` compared theorems (the `12` core API declarations) plus `49` supporting lemmas. Public helper definitions under `Degree2RademacherChaos.Internal` (for example `Internal.flipEquiv`, `Internal.m4form`) have no standalone query and are covered only through the axiom closures of the theorems that use them.
+
+`Degree2RademacherChaos/Sanity.lean` provides `17` public theorems covering affirmative and negative tests for each of the `6` specification definitions in `Challenge.lean` and explicit hypothesis-satisfiability witnesses for all `5` binder-bearing compared theorems.
 
 ## Prior Work
 

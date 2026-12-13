@@ -73,9 +73,11 @@ theorem degree2_rademacher_chaos_kurtosis_n3
       (15 * (3 : ℝ) ^ 2 - 63 * (3 : ℝ) + 68) * (moment2 W) ^ 2 := by
   sorry
 
-/-- Universal Gaussianization failure: finite-`n` Gaussian chaos on `K_n` has
-kurtosis `(15 n² - 39 n + 36) / (n (n - 1))`, strictly exceeding the sharp
-Rademacher ceiling for every `n ≥ 3`. -/
+/-- Scalar inequality: for every `n ≥ 3`, the sharp Rademacher ceiling
+`(15 n² - 63 n + 68) / (n (n - 1))` is strictly below
+`(15 n² - 39 n + 36) / (n (n - 1))`. Informally the right side is the kurtosis
+of the Gaussian quadratic form `(1/2) gᵀ (J_n - I_n) g`; that identification is
+not part of this statement. -/
 theorem gaussian_chaos_exceeds_all_n_ge_3 (n : ℕ) (hn : 3 ≤ n) :
     (15 * (n : ℝ) ^ 2 - 63 * (n : ℝ) + 68) / ((n : ℝ) * ((n : ℝ) - 1)) <
       (15 * (n : ℝ) ^ 2 - 39 * (n : ℝ) + 36) / ((n : ℝ) * ((n : ℝ) - 1)) := by

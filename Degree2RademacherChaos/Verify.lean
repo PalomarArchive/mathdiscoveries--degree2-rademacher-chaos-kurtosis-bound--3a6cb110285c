@@ -10,8 +10,13 @@ public import Degree2RademacherChaos
 /-!
 # Verification Entrypoint
 
-Type-checks and prints axioms for all 6 public definitions and all 55 public
-theorems (6 compared main theorems plus all supporting lemmas) in `Degree2RademacherChaos`.
+Runs 61 explicit `#check` / `#print axioms` queries: the 6 specification
+definitions shared with `Challenge.lean` (`sign`, `IsHollowSym`, `chaos2`,
+`moment2`, `moment4`, `completeW`), the 6 compared theorems (together the 12
+core API declarations), and 49 supporting lemmas. Public helper definitions in
+`Degree2RademacherChaos.Internal` (for example `Internal.flipEquiv` and
+`Internal.m4form`) receive no standalone query; they are covered only through
+the axiom closures of the theorems that use them.
 -/
 
 #check @Degree2RademacherChaos.sign

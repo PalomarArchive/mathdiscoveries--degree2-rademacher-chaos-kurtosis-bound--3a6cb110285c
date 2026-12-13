@@ -15,8 +15,9 @@ public import Mathlib.Tactic.FinCases
 /-!
 # Sanity Tests and Hypothesis-Satisfiability Witnesses
 
-Covers affirmative and negative tests for every public definition in
-`Challenge.lean` and explicit hypothesis-satisfiability witnesses for every
+Covers affirmative and negative tests for each of the 6 specification
+definitions in `Challenge.lean` (internal helper definitions are not tested
+here) and explicit hypothesis-satisfiability witnesses for every
 binder-bearing compared theorem (`C01`–`C05`).
 -/
 

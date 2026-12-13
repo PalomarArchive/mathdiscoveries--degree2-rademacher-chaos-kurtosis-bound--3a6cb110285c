@@ -18,8 +18,8 @@ public import Mathlib.Tactic.FinCases
 # Universal Sharpness, Small-Dimension Base Cases, and Obstructions
 
 Proves exact attainment on `completeW n` for all `n ≥ 2`, direct proofs for
-`n = 2` and `n = 3`, strict domination by finite-`n` Gaussian chaos for all
-`n ≥ 3`, and failure of decoupled spectral/degree bounding at `n = 4`.
+`n = 2` and `n = 3`, the scalar inequality against the informal finite-`n`
+Gaussian `K_n` kurtosis formula for all `n ≥ 3`, and failure of decoupled spectral/degree bounding at `n = 4`.
 -/
 
 @[expose] public section
@@ -313,12 +313,14 @@ theorem degree2_rademacher_chaos_kurtosis_n3
     ring
   nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (b ^ 2 - c ^ 2), sq_nonneg (c ^ 2 - a ^ 2)]
 
-/-! ### anti-triviality obstructions: Gaussianization & decoupled degree-penalty failure -/
+/-! ### anti-triviality obstructions: Gaussian-formula comparison & decoupled degree-penalty failure -/
 
-/-- **Universal Gaussianization failure (`∀ n ≥ 3`):**
-For Gaussian chaos `(1/2) gᵀ (J_n - I_n) g`, the exact kurtosis is `(15 n² - 39 n + 36) / (n (n - 1))`,
-strictly exceeding the sharp Rademacher ceiling `(15 n² - 63 n + 68) / (n (n - 1))` by
-`(24 n - 32) / (n (n - 1))` for every `n ≥ 3`. -/
+/-- **Scalar inequality (`∀ n ≥ 3`):**
+`(15 n² - 63 n + 68) / (n (n - 1)) < (15 n² - 39 n + 36) / (n (n - 1))`, with gap
+`(24 n - 32) / (n (n - 1))`. Informally the right side is the kurtosis of the
+Gaussian quadratic form `(1/2) gᵀ (J_n - I_n) g`; that identification is a
+classical computation outside this Lean statement, which compares the two real
+formulas only. -/
 theorem gaussian_chaos_exceeds_all_n_ge_3 (n : ℕ) (hn : 3 ≤ n) :
     (15 * (n : ℝ) ^ 2 - 63 * (n : ℝ) + 68) / ((n : ℝ) * ((n : ℝ) - 1)) <
       (15 * (n : ℝ) ^ 2 - 39 * (n : ℝ) + 36) / ((n : ℝ) * ((n : ℝ) - 1)) := by

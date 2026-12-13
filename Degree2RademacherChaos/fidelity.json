@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "Degree2RademacherChaos",
   "spec_module": "Challenge",
-  "sources_sha256": "32edd843421a68eef16e0df2cf021d7fa297c496db48301e9ea8dd665983a537",
+  "sources_sha256": "c8dfec58fcdcca994053c46324dbf582413372b98d6ab5f662d0615b64740c2a",
   "verdict": "PASS",
   "scope": {
     "claims_total": 6,
@@ -195,5 +195,6 @@
       "fidelity": "exact",
       "notes": "The two Fin n indices are compared for equality. Diagonal entries are zero and every other entry is one for all natural n."
     }
-  ]
+  ],
+  "shipped_source_files": 9
 }
