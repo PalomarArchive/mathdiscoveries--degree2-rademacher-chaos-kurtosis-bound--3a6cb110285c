@@ -8,10 +8,14 @@
     "claims_total": 6,
     "claims_exact_in_lean": 6,
     "claims_external_compute_scale": 0,
-    "audited_public_declarations": 61,
+    "axiom_reports": 61,
+    "specification_definitions": 6,
+    "compared_theorems": 6,
+    "supporting": 49,
     "lean_files": 11,
     "sanity_public_theorems": 17,
-    "summary": "All six ledger claims match the supplied kernel statements. Verify.lean queries six specification definitions, six compared theorems and 49 supporting results. Seven additional Internal helper definitions have no standalone axiom rows. Sanity has twelve definition tests and five hypothesis witnesses."
+    "summary": "All six ledger claims match the supplied kernel statements. Verify.lean queries six specification definitions, six compared theorems and 49 supporting results. Seven additional Internal helper definitions have no standalone axiom rows. Sanity has twelve definition tests and five hypothesis witnesses.",
+    "note": "axiom_reports counts the 61 standalone #print axioms queries in Verify.lean: 6 specification definitions, 6 compared theorems and 49 supporting lemmas. Seven public Internal helper definitions (for example Internal.flipEquiv and Internal.m4form) have no standalone query, so 61 is not a count of all public declarations."
   },
   "external_hypotheses": [],
   "claims": [

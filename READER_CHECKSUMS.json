@@ -385,16 +385,16 @@
     },
     {
       "path": "Degree2RademacherChaos/fidelity.json",
-      "source_sha256": "cf5ab0c0d20e16c1f624180eab3481a23a70a1daf15d1d78e0fa13af11c57b29",
-      "source_lines": 243,
-      "reader_sha256": "bf5b76d5924b4e2f34a26addf85ac54d42f56b509029130994f15750fc9c6ea7",
-      "reader_lines": 200,
+      "source_sha256": "30b9b3e1f91c04c3b77d9f9da2bd145be07d1319de26fec95607d17a9b077ebd",
+      "source_lines": 247,
+      "reader_sha256": "22a779eee1af829a3bbe2ebcce8c36d35ca3adae62ded4bed1110862a2806fbf",
+      "reader_lines": 204,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "Degree2RademacherChaos/receipt.json",
-      "source_sha256": "08b49644958a6ff79dc5d19f9b1285a95a59be3c299c19faefe02da4dbf1781a",
-      "source_lines": 1248,
+      "source_sha256": "90ceda956226d69fdca1bbe5f761d3ec8cec2c6d552dbedf501414380e7fffdf",
+      "source_lines": 1250,
       "reader_sha256": "fff492d34b6056e37b5d8ff5db5172a5ef4439364b459bce953cf5b1061fb9fd",
       "reader_lines": 1147,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
@@ -409,10 +409,10 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "d26cd09d615bffdd0d930dacf996ba432389ebd0a466c694386ea01018be5cc9",
-      "source_lines": 172,
-      "reader_sha256": "35eeef10c1b6cc8b423addd85b5ef41dc16e2c13c79a5f23b740faa7dc3fda65",
-      "reader_lines": 172,
+      "source_sha256": "69535d890837780088c2ae051ac0db9ccfb3ea210619a9718fae398d3cac5d93",
+      "source_lines": 175,
+      "reader_sha256": "d2edbc9322a0fff55b55d67608da7e280ac777e5e2280b4dd2f48c514c261719",
+      "reader_lines": 175,
       "summary": "standalone reader metadata export"
     },
     {

@@ -106,7 +106,10 @@ sources:
     author_endorsement: not-contacted
     note: "GitHub preprint and Lean 4 repository (December 2026). Proves the dimension-free and spectral kurtosis ceiling < 15 for degree-2 Rademacher chaos without finite-n refinement (paper.tex Theorem 4(a) and VectorTomaszewski.lean checked)."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/lluiseriksson/vector-tomaszewski-rademacher-chaos"
+    relationship: independent
+    note: "Lluís Eriksson's Lean 4 repository (VectorTomaszewski.lean, December 2026) formalizes the dimension-free and spectral kurtosis ceiling < 15 for degree-2 Rademacher chaos, with no finite-n refinement. This package neither imports nor references that code (lake-manifest.json lists only leanprover and leanprover-community dependencies). It proves the finite-n inequality n(n - 1) E[f_W^4] <= (15n^2 - 63n + 68) (E[f_W^2])^2 for every n >= 2 and every hollow symmetric W, with equality for the complete-graph matrix. The two developments' definitions have not been checked for equivalence."
 
 status:
   scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean intentionally holds the 6 Palomar Comparator specification sorry placeholders). Proves all 6 of 6 compared claims (6 of 6 main results, 6 of 6 abstract claims; 61 explicit axiom queries in Verify.lean covering 6 specification definitions and 6 compared theorems (the 12 core API declarations) plus 49 supporting lemmas; internal helper definitions have no standalone query) unconditionally in pure-kernel Lean 4."
