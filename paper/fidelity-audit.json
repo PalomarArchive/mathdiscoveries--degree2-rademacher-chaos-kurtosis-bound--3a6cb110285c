@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "abstract_inventory": {
+    "abstract_sha256": "a2e0309a4e7a6d6e6753fff654c37a34ca79081157e67a56abc42aabf521df98",
+    "assertions": [
+      {
+        "claim_id": "C01",
+        "abstract_excerpt": "For all $n \\ge 2$ and every hollow symmetric real matrix $W$, $\\mathbb{E} f_W^4 \\le R_n (\\mathbb{E} f_W^2)^2$, where $R_n = (15n^2-63n+68)/(n(n-1))$",
+        "population": "all integers n >= 2 and every hollow symmetric real n x n matrix W",
+        "normalized_relation": "E[f_W^4] <= ((15*n^2 - 63*n + 68) / (n*(n - 1))) * (E[f_W^2])^2",
+        "units": "dimensionless fourth-moment / squared-second-moment inequality"
+      },
+      {
+        "claim_id": "C02",
+        "abstract_excerpt": "with equality for all such $n$ at the complete graph $J_n-I_n$.",
+        "population": "all integers n >= 2 at W = J_n - I_n (completeW n)",
+        "normalized_relation": "equality in main bound at W = J_n - I_n",
+        "units": "dimensionless fourth-moment / squared-second-moment equality"
+      },
+      {
+        "claim_id": "C03",
+        "abstract_excerpt": "Direct proofs cover every hollow symmetric $W$ for $n = 2$ (ceiling $1$)",
+        "population": "every hollow symmetric real 2 x 2 matrix W",
+        "normalized_relation": "kurtosis(f_W) <= 1 for n = 2",
+        "units": "dimensionless kurtosis ratio (cleared-denominator moment inequality)"
+      },
+      {
+        "claim_id": "C04",
+        "abstract_excerpt": "and $n = 3$ (ceiling $7/3$).",
+        "population": "every hollow symmetric real 3 x 3 matrix W",
+        "normalized_relation": "kurtosis(f_W) <= 7/3 for n = 3",
+        "units": "dimensionless kurtosis ratio (cleared-denominator moment inequality)"
+      },
+      {
+        "claim_id": "C05",
+        "abstract_excerpt": "For all $n \\ge 3$, $R_n < (15n^2-39n+36)/(n(n-1))$, the kurtosis of the Gaussian quadratic form on $K_n$ (identified outside Lean).",
+        "population": "all integers n >= 3",
+        "normalized_relation": "R_n < (15*n^2 - 39*n + 36) / (n*(n - 1))",
+        "units": "dimensionless kurtosis ratio"
+      },
+      {
+        "claim_id": "C06",
+        "abstract_excerpt": "At $n = 4$, the bound $6\\sum_j (\\sum_i W_{ij}^2)^2 - 4\\sum_{i<j} W_{ij}^4 \\ge (16/3)(\\sum_{i<j} W_{ij}^2)^2$ fails for some $W$: the Lean statement asserts existence; its proof uses the matching $M_2$ ($16<64/3$).",
+        "population": "existential over hollow symmetric real 4 x 4 matrices W (with A = 2 in Challenge.lean; witnessed in proof by M_2)",
+        "normalized_relation": "exists W: 6*sum_j (sum_i W_{ij}^2)^2 - 4*sum_{i<j} W_{ij}^4 < (16/3)*(sum_{i<j} W_{ij}^2)^2 (M_2 gives 16 < 64/3)",
+        "units": "fourth-power matrix weight units (homogeneous degree-4 in W)"
+      }
+    ],
+    "background_assertions": [
+      {
+        "abstract_excerpt": "Let $f_W = \\sum_{i<j} W_{ij} \\varepsilon_i \\varepsilon_j$ with independent uniform signs $\\varepsilon_i$.",
+        "source": "Companion paper, Section 1 eq. (1) and Challenge.lean definitions sign, chaos2, moment2, moment4"
+      },
+      {
+        "abstract_excerpt": "This inequality and its sharpness were already known, as the degree-2 case of Aaronson's 2018 theorem answering a conjecture of Kirshner and Samorodnitsky.",
+        "source": "Companion paper, Section 1 (citing Kirshner and Samorodnitsky [kirshner2020, Conjecture 1.9] and Aaronson [aaronson2018, Theorem 1.1 and remark after it]) and Section 5"
+      },
+      {
+        "abstract_excerpt": "We give an elementary sum-of-squares proof.",
+        "source": "Companion paper, Section 1 and Section 3 (eq. (5) three-slack SOS identity and Lemmas 5-7)"
+      },
+      {
+        "abstract_excerpt": "Lean 4 proves $6$ of $6$ main results, unconditionally.",
+        "source": "trust record of the paper (6 of 6 in_main claims C01-C06 at tier lean_kernel with empty assumptions and external_artifacts), Challenge.lean (6 compared declarations), and Companion paper, Sections 1 and 5"
+      },
+      {
+        "abstract_excerpt": "No human mathematician has yet refereed the proof.",
+        "source": "trust record of the paper (human_referee_status: unrefereed) and Companion paper, draft notice and Section 5"
+      }
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "C01",
+      "decl": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_le",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:e8290e3ae54c9aadcba6b06e4a64553f3b38ff867cc467327da610c697c3a247",
+      "semantic_closure_sha256": "91cf6942483b2ea0998fccea22386903556cdac774b0d208af5311131c6bcae9",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "9d10aecf6845a76d4d47260ebc9ec0ce72d2785643a844e3547b5fdf0a8155c5",
+      "signature_assumptions_sha256": "ebec0ead29171a4d33e256b8cfd46fd93f0029ca0b1e040c90979a5813bd9894",
+      "paper_statement_sha256": "50e386c03b19f82398a3d2b0838b1c944e47253a82a62cf3318b0026f27d80a9"
+    },
+    {
+      "claim_id": "C02",
+      "decl": "Degree2RademacherChaos.complete_graph_sharp_all_n",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:2715338831d1368eafaff66fed4921a3e343ac45b34383d6ee91e35f81318568",
+      "semantic_closure_sha256": "3848022307f3ce7906081a42c8b2411fa26641aef45341485c484742778004f3",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "cbef2fc1d0fffac49170af2a65114c439a5c5395da6a51f916860a96f7158a5f",
+      "signature_assumptions_sha256": "53a1d2a224f068a0db1b45a9b16e648b7134c1920d0cb4b9dc31caeae39f90ac",
+      "paper_statement_sha256": "d12bc00656b5a64a1bf6917f71d9e2b10dc588901449c0d410a7d689b31e0c6f"
+    },
+    {
+      "claim_id": "C03",
+      "decl": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n2",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:92b01ea62d0e03cf3cace5cee3b36a266535f0d3dc1172fad08ed2287c6658da",
+      "semantic_closure_sha256": "91cf6942483b2ea0998fccea22386903556cdac774b0d208af5311131c6bcae9",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "939788ff5e9dcf584a4b8fafc181d3af57463fda2b7e4e29f9b3346fc774fe8b",
+      "signature_assumptions_sha256": "60aca2406408aecb08f756a52c43b47d7787cd99d621162c308f7e5b33785a31",
+      "paper_statement_sha256": "47cdc23e5a8c5684fc7b78edc75c68cffd2bbf08c4b42f9205f0c33bdc8de3ff"
+    },
+    {
+      "claim_id": "C04",
+      "decl": "Degree2RademacherChaos.degree2_rademacher_chaos_kurtosis_n3",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:d3f37795161009800b18327fcbf758059d2d40fba43f24756c524acf53047d3c",
+      "semantic_closure_sha256": "91cf6942483b2ea0998fccea22386903556cdac774b0d208af5311131c6bcae9",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "e88682ab132a9dba692695a0bfbdca6dfb8ac172b817cdd2ed342d71056f8548",
+      "signature_assumptions_sha256": "a00d3dfd6c68799a29253f5d47075215f00c8ff12886f8aa05aaa27c12255bf7",
+      "paper_statement_sha256": "1789067fe8be523d54b761ed17f59cdbc23f7eccf9a054a71c53f4bf6806ca07"
+    },
+    {
+      "claim_id": "C05",
+      "decl": "Degree2RademacherChaos.gaussian_chaos_exceeds_all_n_ge_3",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:098493a52cc234c159f3eac1373a6996fcd7c4678c872cbf6148946a8a5fb9dd",
+      "semantic_closure_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "c7f09179bb132c039df67590a40fb13a53d888297e4b7e588701293080e2a7c2",
+      "signature_assumptions_sha256": "f50147be5f7f3c35f2329bd83ef343616623024e5a8f3a3de7546fb69beadb79",
+      "paper_statement_sha256": "7d3edebfced07d46b3dcebcb679bcf16b20accca5f988646cd2384f266191eb6"
+    },
+    {
+      "claim_id": "C06",
+      "decl": "Degree2RademacherChaos.decoupled_degree_penalty_fails_n4",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:75d1df8baeac538c06644b5668207e079b7c92ba084a70908f842c687830c3d6",
+      "semantic_closure_sha256": "2986276cc37016364fc8eb4f2e8e7c332eab092dd16bfed5178f9fcd0cf006e4",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "ac42a8fec35630e06f7dc6798aee050b29d8855796f437fdb3341df955d255a4",
+      "signature_assumptions_sha256": "065407d24a0f1b588efa772e7f9453cd7fbfe739d6b42526787075b1ee3ceaf7",
+      "paper_statement_sha256": "1bb6b115aa8786c4955f5c89f2441d20c7e75ed6e9f25f5b5f93f7091da87d43"
+    },
+    {
+      "claim_id": "S01",
+      "decl": "Degree2RademacherChaos.Internal.hollow_moment2_eq",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:d7efeec0ad78574224f2d8242afd40151ee5fb18cb8108e42e681bfbee9f54a6",
+      "semantic_closure_sha256": "d3d040fee64aa267f1c4999d1e5ab27cc95fc454a89c29878f3628d2912e7c54",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "1aa0bae3b158d90ba2170127cb1fe066afe4adfa3b0118f6fa44716d322a2057",
+      "signature_assumptions_sha256": "ddc9266e21235aab8dee858992e7ecb0e624402ab1f1208299c08d850a1c66c8",
+      "paper_statement_sha256": "786b78a59b8055cea81d1c4300cb0f5467e97e5174cfcb770d51605a7a67c255"
+    },
+    {
+      "claim_id": "S02",
+      "decl": "Degree2RademacherChaos.Internal.chaos2_sq_sign_pair",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:ae8779f5969b4971ebb8fcdf502c2cd2cd2f6b2b92394e9d25a868c0b8251a33",
+      "semantic_closure_sha256": "93b1fe484513289e5a8c39661cfa4c382f1a5afb600cbeedac20e9439d502d14",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "37200b77e9e165672bc1ccedca2caf9e5ddc5d8da5ad657d75adaac90d25f328",
+      "signature_assumptions_sha256": "ac04179a5f04efaec8b1b4ece565abd8685ad8c0cc02e55e3896e0a62ac2c092",
+      "paper_statement_sha256": "199eccddc3a0a623957254c8803103b9f88b3155d99a9f8ca55ed680be5a4c39"
+    },
+    {
+      "claim_id": "S03",
+      "decl": "Degree2RademacherChaos.Internal.linForm_moment4",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:775290abd7df1f70ae4100a8a070f368333f025f6e2423caed4780531dc8308f",
+      "semantic_closure_sha256": "0a72c40c92352c00441a7624715992fb3c9bd5132c23ffe5c1488bf7e3e87ec6",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "850dccf48eda40dd3dcb2ff26ff1edff52836a9ab427116971f85c5f5ec555cc",
+      "signature_assumptions_sha256": "03819adb8dffa311b8e884f8b76c0091cc32dd57e227d72abacfd80c66f4c88f",
+      "paper_statement_sha256": "05f29d2381b9c05c6c7cdfa229453f3bc2329f74934cd24ec4cf54a28987de78"
+    },
+    {
+      "claim_id": "S04",
+      "decl": "Degree2RademacherChaos.Internal.hollow_moment4_eq",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:6f2a6d931ddaf5f5709be05b4bf69c3f3d0a4f8197103fed27edae6a9f912b0b",
+      "semantic_closure_sha256": "1600e66c68687702e0707e953202e9c1c3b8f54984f389e355a0f1bc151da4eb",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "531b2791328b88e892870360895ffeafebb6b2d7871528994e03e97eb99420ee",
+      "signature_assumptions_sha256": "d65e3ee834c304801bc93c4da47d6155ef15b3e4242a483b7389eb70d92a62f4",
+      "paper_statement_sha256": "750c987007e3e397037d78a91680d9b488544ea2a04db7cf311f25c5d1d04529"
+    },
+    {
+      "claim_id": "S05",
+      "decl": "Degree2RademacherChaos.Internal.hollow_quartic_cauchy_schwarz",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:f6171603336ccbd226729c4aaea153263f060cd6a41c0d706114759791b16510",
+      "semantic_closure_sha256": "2986276cc37016364fc8eb4f2e8e7c332eab092dd16bfed5178f9fcd0cf006e4",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "9cdbc218b416d44ff55bbb716dc192feebd24afb8bdc89c40dd2106b853315ff",
+      "signature_assumptions_sha256": "f9a16b1257ef97f2399a1e89e138107e23748088bbc133d6c77855dec4b2e20e",
+      "paper_statement_sha256": "1904abb740f0e2445a83dc704b57e35db362bfa465513a928ced63426f05528a"
+    },
+    {
+      "claim_id": "S06",
+      "decl": "Degree2RademacherChaos.Internal.hollow_offdiag_cauchy_schwarz",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:3cacbf797fcd31c45d5d1d0dc00dbec6b17d4cb6dafbe9fc4f208611cb160417",
+      "semantic_closure_sha256": "2986276cc37016364fc8eb4f2e8e7c332eab092dd16bfed5178f9fcd0cf006e4",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "2e8bb399deef3704cac31c3afe4b6461a815f795ab731dc736d337311616a007",
+      "signature_assumptions_sha256": "54591fb0a0f0d46444bb39933e46040fc6f6282368fc2761388799f96efb899c",
+      "paper_statement_sha256": "4b8fb61325e78d653d7755f2b2a68596910bbed5d823c134a6a9405deafb6df3"
+    },
+    {
+      "claim_id": "S07",
+      "decl": "Degree2RademacherChaos.Internal.hollow_four_index_sos_bound",
+      "verdict": "exact",
+      "lean_statement_sha256": "src:2a6fb2ca39144791a82bbebc07926af463577fbb9af07960f0cf0f8576397d3a",
+      "semantic_closure_sha256": "2986276cc37016364fc8eb4f2e8e7c332eab092dd16bfed5178f9fcd0cf006e4",
+      "assumptions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paper_claim_sha256": "686f1f4ad09223832cd8ea7efee092b301c38be29fe148761f60e9cf78ca10ba",
+      "signature_assumptions_sha256": "306eb370a056fd69df472e9ed5bf4b1c45ce0d88f2202e4cb8a08ef93e239a3e",
+      "paper_statement_sha256": "f62d6b6e9de68398a0c0c3623b9bc177f58e5de69a4f1275031773bab8161841"
+    }
+  ]
+}
