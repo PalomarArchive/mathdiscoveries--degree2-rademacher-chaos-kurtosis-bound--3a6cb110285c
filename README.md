@@ -1,10 +1,11 @@
-# Sharp `(15 n² - 63 n + 68) / (n (n - 1))` Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos
+# Sharp `(15 n² - 63 n + 68) / (n (n - 1))` Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos, `n ≥ 2`
 
 Standalone pure-kernel Lean 4 + Mathlib formalization (`Degree2RademacherChaos`) proving all `6` of `6` compared theorems unconditionally with zero `sorry` outside `Challenge.lean`, zero `native_decide`, and standard axioms `[propext, Classical.choice, Quot.sound]` only.
 
 **The inequality and its sharpness were already known.** They are the degree-2 case of James Aaronson, *Functions with large additive energy supported on a Hamming sphere* (`arXiv:1805.05295`, 2018), Theorem 1.1, which answered Conjecture 1.9 of Naomi Kirshner and Alex Samorodnitsky, *On the ℓ4:ℓ2 ratio of functions with restricted Fourier support* (`arXiv:1801.08507`, 2018; J. Combin. Theory Ser. A 172 (2020), 105202). This package gives an elementary sum-of-squares proof of that bound, formalized in Lean 4, and two side results.
 
 - **Companion page:** https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound
+- **Companion paper:** [`paper/degree2-rademacher-chaos-kurtosis-bound-2026-12-22.pdf`](paper/degree2-rademacher-chaos-kurtosis-bound-2026-12-22.pdf), edition of 22 December 2026, licensed CC BY 4.0. It states and proves the compared theorems and credits Aaronson for the inequality.
 - **Author:** Tyler B. Hughes (generated and checked by AI systems)
 - **Referee status:** No human mathematician has yet refereed the proof.
 

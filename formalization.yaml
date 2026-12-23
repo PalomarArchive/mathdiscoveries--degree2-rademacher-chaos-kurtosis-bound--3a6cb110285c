@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Sharp (15n^2 - 63n + 68) / (n(n - 1)) Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos"
+  name: "Sharp (15n^2 - 63n + 68) / (n(n - 1)) Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos, n >= 2"
   description: >-
     This Lean 4 + Mathlib formalization gives an elementary sum-of-squares proof
     of a known inequality. The bound and its sharpness are the degree-2 case of
@@ -35,7 +35,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25212333"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Edition of 2026-12-22, which credits Aaronson (2018) for the inequality; the archive series is doi:10.5281/zenodo.25212333. Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Functions with large additive energy supported on a Hamming sphere"
     authors:
       - "James Aaronson"
@@ -72,9 +72,9 @@ sources:
     id: "arXiv:1706.00751"
     type: paper
     location: "https://arxiv.org/abs/1706.00751"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Ann. Inst. Henri Poincare Probab. Stat. 55 (2019), 61-97, doi:10.1214/17-AIHP876, Zbl 1415.60027. Computes the K_n fourth moment value for an IVT counterexample without claiming maximality (full TeX checked)."
+    note: "Ann. Inst. Henri Poincare Probab. Stat. 55 (2019), 61-97, doi:10.1214/17-AIHP876, Zbl 1415.60027. C02 independently recovers the complete-graph fourth-moment value computed there (arXiv:1706.00751v3, source lines 438-456), without a claim of maximality; the maximum is Aaronson, Theorem 1.1 (full TeX checked)."
   - title: "Semidefinite relaxation bounds for indefinite homogeneous quadratic optimization"
     authors:
       - "Simai He"
