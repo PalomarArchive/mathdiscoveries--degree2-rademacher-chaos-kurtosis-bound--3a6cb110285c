@@ -30,12 +30,12 @@ sources:
   - title: "Sharp (15n^2 - 63n + 68) / (n(n - 1)) Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos"
     authors:
       - "Tyler B. Hughes"
-    id: "https://doi.org/10.5281/zenodo.25212333"
+    id: "https://doi.org/10.5281/zenodo.25549008"
     type: paper
-    location: "https://doi.org/10.5281/zenodo.25212333"
+    location: "https://doi.org/10.5281/zenodo.25549008"
     relationship: formalizes
     author_endorsement: participated
-    note: "Edition of 2026-12-22, which credits Aaronson (2018) for the inequality; the archive series is doi:10.5281/zenodo.25212333. Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Edition of 2026-12-22, which credits Aaronson (2018) for the inequality; archived as version v4, doi:10.5281/zenodo.25549008. Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Functions with large additive energy supported on a Hamming sphere"
     authors:
       - "James Aaronson"
