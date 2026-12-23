@@ -30,12 +30,12 @@ sources:
   - title: "Sharp (15n^2 - 63n + 68) / (n(n - 1)) Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos"
     authors:
       - "Tyler B. Hughes"
-    id: "https://doi.org/10.5281/zenodo.25549008"
+    id: "https://doi.org/10.5281/zenodo.25212333"
     type: paper
-    location: "https://doi.org/10.5281/zenodo.25549008"
+    location: "https://github.com/mathdiscoveries/degree2-rademacher-chaos-kurtosis-bound/blob/d89f52d0b40dc8bbbd858049043b57b271b1cfe9/paper/degree2-rademacher-chaos-kurtosis-bound-2026-12-23.pdf"
     relationship: formalizes
     author_endorsement: participated
-    note: "Edition of 2026-12-22, which credits Aaronson (2018) for the inequality; archived as version v4, doi:10.5281/zenodo.25549008. Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Edition of 2026-12-23, which credits Aaronson (2018) for the inequality. The location link is the exact PDF, fixed by commit. The DOI is the Zenodo series DOI, which always resolves to the latest archived version of this paper. Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Functions with large additive energy supported on a Hamming sphere"
     authors:
       - "James Aaronson"
@@ -132,9 +132,9 @@ sources:
     id: "https://github.com/lluiseriksson/vector-tomaszewski-rademacher-chaos"
     type: other
     location: "https://github.com/lluiseriksson/vector-tomaszewski-rademacher-chaos"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "GitHub preprint and Lean 4 repository (December 2026). Proves the dimension-free and spectral kurtosis ceiling < 15 for degree-2 Rademacher chaos without finite-n refinement (paper.tex Theorem 4(a) and VectorTomaszewski.lean checked)."
+    note: "GitHub preprint and Lean 4 repository (December 2026). Theorem 4(a) gives an equivalent fourth-moment identity for degree-2 Rademacher chaos. This package proves that identity independently by vertex peeling (Degree2RademacherChaos.Internal.hollow_moment4_eq, S04 in the companion paper) and uses it in C01. Eriksson's dimension-free and spectral kurtosis ceiling < 15, without finite-n refinement, is additional background (paper.tex Theorem 4(a) and VectorTomaszewski.lean checked)."
 
 related_formalizations:
   - id: "https://github.com/lluiseriksson/vector-tomaszewski-rademacher-chaos"
@@ -142,7 +142,7 @@ related_formalizations:
     note: "Lluís Eriksson's Lean 4 repository (VectorTomaszewski.lean, December 2026) formalizes the dimension-free and spectral kurtosis ceiling < 15 for degree-2 Rademacher chaos, with no finite-n refinement. This package neither imports nor references that code (lake-manifest.json lists only leanprover and leanprover-community dependencies). It proves the finite-n inequality n(n - 1) E[f_W^4] <= (15n^2 - 63n + 68) (E[f_W^2])^2 for every n >= 2 and every hollow symmetric W, with equality for the complete-graph matrix. The two developments' definitions have not been checked for equivalence."
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean intentionally holds the 6 Palomar Comparator specification sorry placeholders). Proves all 6 of 6 compared claims (6 of 6 main results, 6 of 6 abstract claims; 61 explicit axiom queries in Verify.lean covering 6 specification definitions and 6 compared theorems (the 12 core API declarations) plus 49 supporting lemmas; internal helper definitions have no standalone query) unconditionally in pure-kernel Lean 4."
+  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean intentionally holds the 6 Palomar Comparator specification sorry placeholders). Proves all 6 of 6 compared claims (6 of 6 main results, matching the 6 claims of the companion paper's abstract as worded there; C06 is an existence statement, and the matching M_2 with 16 < 64/3 is the witness in its proof, not part of the compared statement; 61 explicit axiom queries in Verify.lean covering 6 specification definitions and 6 compared theorems (the 12 core API declarations) plus 49 supporting lemmas; internal helper definitions have no standalone query) unconditionally in pure-kernel Lean 4."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -157,12 +157,12 @@ automation:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out proof search, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the package without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks on Solution.lean and the library) performed local mechanical proof checking. The main inequality and its sharpness were already known (J. Aaronson, arXiv:1805.05295, 2018, Theorem 1.1, answering a conjecture of N. Kirshner and A. Samorodnitsky, arXiv:1801.08507, 2018). Contextual background also includes A. Bonami (1970, doi:10.5802/aif.357, Numdam full text checked) and L. Eriksson (Dec 2026, dimension-free/spectral kurtosis ceiling < 15, full TeX and Lean checked). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the package without manually authoring or refereeing the proofs; automated AI systems handled proof search, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks on Solution.lean and the library) performed local mechanical proof checking. The main inequality and its sharpness were already known (J. Aaronson, arXiv:1805.05295, 2018, Theorem 1.1, answering a conjecture of N. Kirshner and A. Samorodnitsky, arXiv:1801.08507, 2018). Contextual background also includes A. Bonami (1970, doi:10.5802/aif.357, Numdam full text checked) and L. Eriksson (Dec 2026, dimension-free/spectral kurtosis ceiling < 15, full TeX and Lean checked). Eriksson's Theorem 4(a) gives an equivalent fourth-moment identity, which this package proves independently by vertex peeling and uses in C01. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "All 6 of 6 compared theorems (6 of 6 main results, 6 of 6 abstract claims) are proved unconditionally in pure-kernel Lean 4 with zero external hypotheses and zero unformalized ledger claims."
+  divergences: "All 6 of 6 compared theorems are proved unconditionally in pure-kernel Lean 4 with zero external hypotheses. C06 states only that some hollow symmetric 4 x 4 matrix W with A = 2 violates the decoupled bound; the companion paper's abstract says so and gives the witness used in the proof, the matching M_2 with 16 < 64/3. In C05 the identification of the right side with the Gaussian kurtosis is prose, not Lean."
 
 review:
   status: agent-reviewed
