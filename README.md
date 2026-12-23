@@ -2,6 +2,8 @@
 
 Standalone pure-kernel Lean 4 + Mathlib formalization (`Degree2RademacherChaos`) proving all `6` of `6` compared theorems unconditionally with zero `sorry` outside `Challenge.lean`, zero `native_decide`, and standard axioms `[propext, Classical.choice, Quot.sound]` only.
 
+**The inequality and its sharpness were already known.** They are the degree-2 case of James Aaronson, *Functions with large additive energy supported on a Hamming sphere* (`arXiv:1805.05295`, 2018), Theorem 1.1, which answered Conjecture 1.9 of Naomi Kirshner and Alex Samorodnitsky, *On the ℓ4:ℓ2 ratio of functions with restricted Fourier support* (`arXiv:1801.08507`, 2018; J. Combin. Theory Ser. A 172 (2020), 105202). This package gives an elementary sum-of-squares proof of that bound, formalized in Lean 4, and two side results.
+
 - **Companion page:** https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound
 - **Author:** Tyler B. Hughes (generated and checked by AI systems)
 - **Referee status:** No human mathematician has yet refereed the proof.
@@ -28,6 +30,9 @@ lake env lean Degree2RademacherChaos/Verify.lean
 
 ## Prior Work
 
+- James Aaronson, *Functions with large additive energy supported on a Hamming sphere* (`arXiv:1805.05295`, 2018): Theorem 1.1 and the remark after it show that, for every `k`, constant coefficients maximize the ratio of the fourth power of the L4 norm to the fourth power of the L2 norm among functions with Fourier support on the Hamming sphere `S(n, k)`. The case `k = 2` is theorem 1 above, and its sharpness is theorem 2.
+- Naomi Kirshner and Alex Samorodnitsky, *On the ℓ4:ℓ2 ratio of functions with restricted Fourier support*, J. Combin. Theory Ser. A 172 (2020), 105202 (`arXiv:1801.08507`, `doi:10.1016/j.jcta.2019.105202`): Conjecture 1.9 asks for this maximizer.
+- Naomi Kirshner and Alex Samorodnitsky, *A moment ratio bound for polynomials and some extremal properties of Krawchouk polynomials and Hamming spheres* (`arXiv:1909.11929`, 2019): bounds for general `p`, tight within a smaller order factor; records that Aaronson proved the conjecture and that the argument seems to extend to every even `p`.
 - Christian Döbler and Kai Krokowski, *On the fourth moment condition for Rademacher chaos*, Ann. Inst. Henri Poincaré Probab. Stat. 55 (2019), 61–97 (`arXiv:1706.00751`, `doi:10.1214/17-AIHP876`, `Zbl 1415.60027`): computes the `K_n` fourth-moment value for an intermediate-value counterexample without claiming maximality.
 - Simai He, Zhi-Quan Luo, Jiawang Nie, and Shuzhong Zhang, *Semidefinite relaxation bounds for indefinite homogeneous quadratic optimization*, SIAM J. Optim. 19 (2008), 503–523 (`doi:10.1137/070679041`, `Zbl 1180.90218`).
 - Simai He, Jiawei Zhang, and Shuzhong Zhang, *Bounding probability of small deviation: a fourth moment approach*, Math. Oper. Res. 35 (2010) (`doi:10.1287/moor.1090.0438`, `Zbl 1217.60015`).

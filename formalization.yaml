@@ -4,17 +4,17 @@ version: "v0.4"
 project:
   name: "Sharp (15n^2 - 63n + 68) / (n(n - 1)) Finite-Dimensional Kurtosis Bound for Degree-2 Rademacher Chaos"
   description: >-
-    This Lean 4 + Mathlib formalization proves 6 theorems unconditionally in pure
-    kernel: for every integer n >= 2 and every hollow symmetric real weight matrix
-    W on Fin n, the homogeneous degree-2 Rademacher chaos f_W(eps) = sum_{i < j}
-    W_{ij} eps_i eps_j obeys n(n - 1) E[f_W^4] <= (15n^2 - 63n + 68) (E[f_W^2])^2;
-    universal exact attainment for all n >= 2 on the complete-graph uniform chaos
-    W = J_n - I_n; direct n = 2 and n = 3 proofs; the scalar inequality
-    (15n^2 - 63n + 68)/(n(n - 1)) < (15n^2 - 39n + 36)/(n(n - 1)) for every
-    n >= 3 (informally, the right side is the Gaussian K_n chaos kurtosis; that
-    identification is not formalized); and existence of a hollow symmetric 4 x 4
-    weight matrix with A = 2 violating the decoupled spectral/degree penalty
-    (witnessed internally in the proof by the perfect matching M_2).
+    This Lean 4 + Mathlib formalization gives an elementary sum-of-squares proof
+    of a known inequality. The bound and its sharpness are the degree-2 case of
+    Aaronson (arXiv:1805.05295, 2018, Theorem 1.1), which answered Conjecture 1.9
+    of Kirshner and Samorodnitsky (arXiv:1801.08507, 2018). Six theorems are
+    proved unconditionally in pure kernel. For every integer n >= 2 and every
+    hollow symmetric real matrix W on Fin n, f_W(eps) = sum_{i < j} W_{ij} eps_i
+    eps_j on {-1, 1}^n obeys n(n - 1) E[f_W^4] <= (15n^2 - 63n + 68) (E[f_W^2])^2,
+    with equality at W = J_n - I_n. The others are direct proofs at n = 2 and
+    n = 3; the scalar inequality (15n^2 - 63n + 68)/(n(n - 1)) <
+    (15n^2 - 39n + 36)/(n(n - 1)) for n >= 3; and a hollow symmetric 4 x 4 matrix
+    with A = 2 violating the decoupled spectral/degree penalty.
     https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound
   authors:
     - "Tyler B. Hughes"
@@ -36,6 +36,35 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "Companion catalog record (https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Functions with large additive energy supported on a Hamming sphere"
+    authors:
+      - "James Aaronson"
+    id: "arXiv:1805.05295"
+    type: paper
+    location: "https://arxiv.org/abs/1805.05295"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "arXiv:1805.05295 (2018). Theorem 1.1 and the remark after it prove, for every k, that constant coefficients maximize the fourth-moment ratio among functions with Fourier support on the Hamming sphere S(n, k). The case k = 2 is the main inequality of this package with its sharpness (C01 and C02). The proof there is by compressions; the proof formalized here is an independent sum-of-squares argument (full text read)."
+  - title: "On the l4:l2 ratio of functions with restricted Fourier support"
+    authors:
+      - "Naomi Kirshner"
+      - "Alex Samorodnitsky"
+    id: "arXiv:1801.08507"
+    type: paper
+    location: "https://arxiv.org/abs/1801.08507"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "J. Combin. Theory Ser. A 172 (2020), 105202, doi:10.1016/j.jcta.2019.105202. Conjecture 1.9 asks for the maximizer that Aaronson determined (arXiv:1801.08507v2, full text read)."
+  - title: "A moment ratio bound for polynomials and some extremal properties of Krawchouk polynomials and Hamming spheres"
+    authors:
+      - "Naomi Kirshner"
+      - "Alex Samorodnitsky"
+    id: "arXiv:1909.11929"
+    type: paper
+    location: "https://arxiv.org/abs/1909.11929"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv:1909.11929 (2019). Bounds for general p; records that Aaronson proved the conjecture for p = 4 and that the argument seems to extend to every even p (introduction read)."
   - title: "On the fourth moment condition for Rademacher chaos"
     authors:
       - "Christian Döbler"
@@ -130,7 +159,7 @@ automation:
         hardware: "cloud and local machines"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the package without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks on Solution.lean and the library) performed local mechanical proof checking. Contextual background also includes A. Bonami (1970, doi:10.5802/aif.357, Numdam full text checked) and L. Eriksson (Dec 2026, dimension-free/spectral kurtosis ceiling < 15, full TeX and Lean checked). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the package without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks on Solution.lean and the library) performed local mechanical proof checking. The main inequality and its sharpness were already known (J. Aaronson, arXiv:1805.05295, 2018, Theorem 1.1, answering a conjecture of N. Kirshner and A. Samorodnitsky, arXiv:1801.08507, 2018). Contextual background also includes A. Bonami (1970, doi:10.5802/aif.357, Numdam full text checked) and L. Eriksson (Dec 2026, dimension-free/spectral kurtosis ceiling < 15, full TeX and Lean checked). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "All 6 of 6 compared theorems (6 of 6 main results, 6 of 6 abstract claims) are proved unconditionally in pure-kernel Lean 4 with zero external hypotheses and zero unformalized ledger claims."

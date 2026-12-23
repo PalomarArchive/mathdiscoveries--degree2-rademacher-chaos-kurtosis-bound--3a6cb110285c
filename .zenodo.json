@@ -8,7 +8,7 @@
     }
   ],
   "license": "Apache-2.0",
-  "description": "Standalone pure-kernel Lean 4 + Mathlib formalization proving 6 theorems unconditionally: for every integer n >= 2 and every hollow symmetric real weight matrix W on Fin n, the homogeneous degree-2 Rademacher chaos f_W(eps) = sum_{i < j} W_{ij} eps_i eps_j obeys n(n - 1) E[f_W^4] <= (15n^2 - 63n + 68) (E[f_W^2])^2, together with universal exact attainment on W = J_n - I_n for all n >= 2, direct n = 2 and n = 3 proofs, the scalar inequality (15n^2 - 63n + 68)/(n(n - 1)) < (15n^2 - 39n + 36)/(n(n - 1)) for every n >= 3 (informally, the right side is the kurtosis of the Gaussian K_n chaos; that identification is not formalized), and existence of a hollow symmetric 4 x 4 weight matrix with A = 2 violating the decoupled spectral/degree penalty (witnessed internally in the proof by the perfect matching M_2). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "The inequality and its sharpness were already known: they are the degree-2 case of James Aaronson, arXiv:1805.05295 (2018), Theorem 1.1, which answered Conjecture 1.9 of Naomi Kirshner and Alex Samorodnitsky, arXiv:1801.08507 (2018). This is an elementary sum-of-squares proof, formalized in Lean 4 with Mathlib. It proves 6 theorems unconditionally in pure kernel: for every integer n >= 2 and every hollow symmetric real weight matrix W on Fin n, the homogeneous degree-2 Rademacher chaos f_W(eps) = sum_{i < j} W_{ij} eps_i eps_j obeys n(n - 1) E[f_W^4] <= (15n^2 - 63n + 68) (E[f_W^2])^2, together with universal exact attainment on W = J_n - I_n for all n >= 2, direct n = 2 and n = 3 proofs, the scalar inequality (15n^2 - 63n + 68)/(n(n - 1)) < (15n^2 - 39n + 36)/(n(n - 1)) for every n >= 3 (informally, the right side is the kurtosis of the Gaussian K_n chaos; that identification is not formalized), and existence of a hollow symmetric 4 x 4 weight matrix with A = 2 violating the decoupled spectral/degree penalty (witnessed internally in the proof by the perfect matching M_2). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "keywords": [
     "Lean 4",
     "Mathlib",
@@ -29,6 +29,21 @@
       "identifier": "https://mathdiscoveries.org/results/degree2-rademacher-chaos-kurtosis-bound",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1805.05295",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1801.08507",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1909.11929",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://arxiv.org/abs/1706.00751",
